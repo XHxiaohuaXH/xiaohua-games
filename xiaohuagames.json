@@ -3457,5 +3457,7 @@
         "stars": "★★★"
     }
   ],
+        "announcement": "📢 小花游戏公告\n\n这里填写公告内容。",
+        "announcement_date": "20261205",
         "data_version": 202612032230
 }
