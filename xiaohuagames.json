@@ -12,7 +12,7 @@
     "games": [
         {
         "name": "永久会员（今后新增游戏全免费）",
-        "size": "目前283款", 
+        "size": "目前267款", 
         "url_cloud": "https://caiyun.139.com/w/i/2yA8A3WNA3Gku",
         "code_cloud": "7o09", 
         "url_baidu": "https://pan.baidu.com/s/1w_jctEbuNgxdUJSH8Y9joQ?pwd=3wu2",
@@ -3541,5 +3541,5 @@
         "stars": "★★★★"
     }
   ],
-        "data_version": 202612102236
+        "data_version": 202612102237
 }
