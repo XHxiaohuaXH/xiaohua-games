@@ -255,27 +255,28 @@
     },
     {
         "name": "NTR手机",
-        "size": "263 MB",
-        "url_cloud": "https://caiyun.139.com/w/i/2s2xSHykuabpz",
-        "code_cloud": "lhu1",
-        "url_baidu": "https://pan.baidu.com/s/1CS4Z6Mna_7hFNy29l8utGg?pwd=pcnm",
+        "size": "2个版本",
         "preview": "https://pan.baidu.com/s/12x-2ieF28eLZ_N1zxcx68g?pwd=8888",
         "url_unzip": "https://www.juhedu.top/i/1968474044",
         "description": "这款游戏的设计比较特别，玩家直接通过一部虚拟手机的聊天界面与多位女孩互动，体验包括 NTR 在内的多条故事线和结局。它的沉浸感来自“像刷手机一样玩游戏”的形式，玩家可以收到对方发来的自拍、照片，并做出对话选择。",
         "price": 4.5,
-        "stars": "★★★"
-    },
-    {
-        "name": "NTR手机-安卓",
-        "size": "275 MB",
-        "url_cloud": "https://caiyun.139.com/w/i/2s2xSEy77X3or",
-        "code_cloud": "lhgw",
-        "url_baidu": "https://pan.baidu.com/s/1eBsbYOVZWRX0vi93Y47zHQ?pwd=quq1",
-        "preview": "https://pan.baidu.com/s/12x-2ieF28eLZ_N1zxcx68g?pwd=8888",
-        "url_unzip": "https://www.juhedu.top/i/1968474044",
-        "description": "这款游戏的设计比较特别，玩家直接通过一部虚拟手机的聊天界面与多位女孩互动，体验包括 NTR 在内的多条故事线和结局。它的沉浸感来自“像刷手机一样玩游戏”的形式，玩家可以收到对方发来的自拍、照片，并做出对话选择。",
-        "price": 4.5,
-        "stars": "★★★"
+        "stars": "★★★",
+        "versions": [
+            {
+                "name": "NTR手机-PC版-275 M",
+                "size": "275 MB", 
+                "url_cloud": "https://caiyun.139.com/w/i/2s2xSHykuabpz",
+                "code_cloud": "lhu1",
+                "url_baidu": "https://pan.baidu.com/s/1CS4Z6Mna_7hFNy29l8utGg?pwd=pcnm"
+            },
+            {
+                "name": "NTR手机-安卓-275 M",
+                "size": "275 MB",
+                "url_cloud": "https://caiyun.139.com/w/i/2s2xSEy77X3or",
+                "code_cloud": "lhgw",
+                "url_baidu": "https://pan.baidu.com/s/1eBsbYOVZWRX0vi93Y47zHQ?pwd=quq1"
+            }
+        ]
     },
     {
         "name": "OG主播计划",
@@ -316,27 +317,28 @@
     },
     {
         "name": "埃琳娜的故事",
-        "size": "354 MB",
-        "url_cloud": "https://caiyun.139.com/w/i/2prALhgX0iCji",
-        "code_cloud": "titj",
-        "url_baidu": "https://pan.baidu.com/s/1JctASuivspk76uiDG4Rfhw?pwd=zddj",
+        "size": "2个版本",
         "preview": "https://pan.baidu.com/s/17rJYMd49BIy4U1WFCjmfhg?pwd=8888",
         "url_unzip": "https://www.juhedu.top/i/1968725595",    
         "description": "故事梗概\n\n冒险者艾蕾娜与同伴们一同探索洞穴时遭遇不测，同伴全部丧生，而她则沦为残暴嗜虐的亚人种俘虏。\n\n这个以狩猎人类、奴役俘虏为生的种族，正计划将艾蕾娜卖往奴隶市场。\n\n作品介绍\n\n本作为无互动要素的观赏型游戏。\n\n采用等角视角角色模型动态演出，玩家可通过人物对话、观赏预制过场动画来推进剧情。\n\n所有过场动画均采用角色模型实时演算，全程动态呈现。\n\n故事始终以\"沦为俘虏并逐渐被奴化的角色\"视角展开。",
         "price": 4.5,
-        "stars": "★★★"
-    },
-    {
-        "name": "埃琳娜的故事-安卓",
-        "size": "365 MB",
-        "url_cloud": "https://caiyun.139.com/w/i/2prAM0k594gzm",
-        "code_cloud": "8w5o",
-        "url_baidu": "https://pan.baidu.com/s/1FH89ODZRhMlRt6UPSg56Zw?pwd=u1qk",
-        "preview": "https://pan.baidu.com/s/17rJYMd49BIy4U1WFCjmfhg?pwd=8888",
-        "url_unzip": "https://www.juhedu.top/i/1968725595",
-        "description": "故事梗概\n\n冒险者艾蕾娜与同伴们一同探索洞穴时遭遇不测，同伴全部丧生，而她则沦为残暴嗜虐的亚人种俘虏。\n\n这个以狩猎人类、奴役俘虏为生的种族，正计划将艾蕾娜卖往奴隶市场。\n\n作品介绍\n\n本作为无互动要素的观赏型游戏。\n\n采用等角视角角色模型动态演出，玩家可通过人物对话、观赏预制过场动画来推进剧情。\n\n所有过场动画均采用角色模型实时演算，全程动态呈现。\n\n故事始终以\"沦为俘虏并逐渐被奴化的角色\"视角展开。",
-        "price": 4.5,
-        "stars": "★★★"
+        "stars": "★★★",
+        "versions": [
+            {
+                "name": "埃琳娜的故事-PC版-354 M",
+                "size": "354 MB", 
+                "url_cloud": "https://caiyun.139.com/w/i/2prALhgX0iCji",
+                "code_cloud": "titj",
+                "url_baidu": "https://pan.baidu.com/s/1JctASuivspk76uiDG4Rfhw?pwd=zddj"
+            },
+            {
+                "name": "埃琳娜的故事-安卓版-365 M",
+                "size": "365 MB", 
+                "url_cloud": "https://caiyun.139.com/w/i/2prAM0k594gzm",
+                "code_cloud": "8w5o",
+                "url_baidu": "https://pan.baidu.com/s/1FH89ODZRhMlRt6UPSg56Zw?pwd=u1qk"
+            }
+        ]
     },
     {
         "name": "艾米莉亚的游戏室",
@@ -375,27 +377,27 @@
     },
     {
         "name": "爱欲之都第一季",
-        "size": "16.1 GB",
-        "url_cloud": "https://caiyun.139.com/w/i/2xop38et2i1br",
-        "code_cloud": "3d42",
-        "url_baidu": "https://pan.baidu.com/s/13cyK58fhHUsOY3owIyF6hA?pwd=8888",
         "preview": "https://pan.baidu.com/s/1R9nmyrltI1097_fhIOMJVg?pwd=8888",
         "url_unzip": "https://www.juhedu.top/i/1968368604",
         "description": "该作品是 《爱欲之都 开篇季》的续作。\n\n《爱欲之都 第一季 再启》是一款以剧情和恋爱关系为核心的沙盒玩法的视觉小说，故事围绕欲望、记忆、身份，以及由意识构成的神秘都市展开。\n\n你在一次神秘的重置后醒来，记忆变得支离破碎，却隐约感觉身边有些人似乎知道更多真相。\n\n随着你进入学院并参加 orientation，你将邂逅本作最初登场的几位女主，开启她们的角色路线，并逐步接触隐藏在这座城市背后的系统与秘密。",
         "price": 9.5,
-        "stars": "★★★★★★"
-    },
-    {
-        "name": "爱欲之都第一季-安卓",
-        "size": "1.29 GB",
-        "url_cloud": "https://caiyun.139.com/w/i/2xop2Ccd43gof",
-        "code_cloud": "bck3",
-        "url_baidu": "https://pan.baidu.com/s/14Zq6FR3h6UKjbTS-SEEvgQ?pwd=8888",
-        "preview": "https://pan.baidu.com/s/1R9nmyrltI1097_fhIOMJVg?pwd=8888",
-        "url_unzip": "https://www.juhedu.top/i/1968368604",
-        "description": "该作品是 《爱欲之都 开篇季》的续作。\n\n《爱欲之都 第一季 再启》是一款以剧情和恋爱关系为核心的沙盒玩法的视觉小说，故事围绕欲望、记忆、身份，以及由意识构成的神秘都市展开。\n\n你在一次神秘的重置后醒来，记忆变得支离破碎，却隐约感觉身边有些人似乎知道更多真相。\n\n随着你进入学院并参加 orientation，你将邂逅本作最初登场的几位女主，开启她们的角色路线，并逐步接触隐藏在这座城市背后的系统与秘密。",
-        "price": 9.5,
-        "stars": "★★★★★★"
+        "stars": "★★★★★★",
+        "versions": [
+            {
+                "name": "爱欲之都第一季-PC版-16.1 G",
+                "size": "16.1 GB",
+                "url_cloud": "https://caiyun.139.com/w/i/2xop38et2i1br",
+                "code_cloud": "3d42",
+                "url_baidu": "https://pan.baidu.com/s/13cyK58fhHUsOY3owIyF6hA?pwd=8888"
+            },
+            {
+                "name": "爱欲之都第一季-安卓-1.29 G",
+                "size": "1.29 GB",
+                "url_cloud": "https://caiyun.139.com/w/i/2xop2Ccd43gof",
+                "code_cloud": "bck3",
+                "url_baidu": "https://pan.baidu.com/s/14Zq6FR3h6UKjbTS-SEEvgQ?pwd=8888"
+            }
+        ]
     },
     {
         "name": "爱欲之都开篇季",
@@ -3496,5 +3498,5 @@
         "stars": "★★★★"
     }
   ],
-        "data_version": 202612092230
+        "data_version": 202612102230
 }
