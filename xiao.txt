@@ -3486,14 +3486,18 @@
                         ? '🔧 维护中'
                         : `🔑 ￥：${Number(g.price) || 0}`;
 
-                    unzipBtn.disabled = unzipMaintenance;
-                    if (!unzipMaintenance) {
-                        unzipBtn.onclick = (e) => {
-                            e.stopPropagation();
-                            recordRecentGame(g);
-                            safeOpen(unzipUrl);
-                        };
-                    }
+
+                    unzipBtn.onclick = (e) => {
+                        e.stopPropagation();
+
+                        if (unzipMaintenance) {
+                            showToast('🔧 解压码购买正在维护中');
+                            return;
+                        }
+
+                        recordRecentGame(g);
+                        safeOpen(unzipUrl);
+                    };
                     cellRight.appendChild(unzipBtn);
                 }
 
