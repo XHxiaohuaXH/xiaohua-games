@@ -1,6 +1,6 @@
 {
     "_comment": "维护解压码：false/true=开/关，获取解压码链接：primary/backup=主链接/备用链接",
-    "unzip_maintenance": true,
+    "unzip_maintenance": false,
     "unzip_url_source": "primary",
     "customerService": [
         {
@@ -3591,5 +3591,5 @@
         "stars": "★★★★"
     }
   ],
-        "data_version": 202612132216
+        "data_version": 202612132217
 }
