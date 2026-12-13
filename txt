@@ -3487,11 +3487,13 @@
                         : `🔑 ￥：${Number(g.price) || 0}`;
 
                     unzipBtn.disabled = unzipMaintenance;
-                    unzipBtn.onclick = (e) => {
-                        e.stopPropagation();
-                        recordRecentGame(g);
-                        safeOpen(unzipUrl);
-                    };
+                    if (!unzipMaintenance) {
+                        unzipBtn.onclick = (e) => {
+                            e.stopPropagation();
+                            recordRecentGame(g);
+                            safeOpen(unzipUrl);
+                        };
+                    }
                     cellRight.appendChild(unzipBtn);
                 }
 
