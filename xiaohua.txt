@@ -2892,6 +2892,7 @@
 
                 let usedLocalCache = false;
                 let cacheSavedAt = 0;
+                let allShardsLoaded = true;
 
                 if (currentGen !== fetchGeneration) return;
 
@@ -2922,6 +2923,11 @@
                         );
 
                         if (currentGen !== fetchGeneration) return;
+
+                        // 检查分片是否全部加载成功。
+                        allShardsLoaded = shardResults.every(
+                            shard => shard && Array.isArray(shard.games)
+                        );
 
                         // 按照 data_files 中的顺序追加分片游戏。
                         shardResults.forEach(shard => {
@@ -2977,7 +2983,7 @@
                     : 'primary';
 
                 // 只有云端获取成功时才更新本地缓存。
-                if (!usedLocalCache) {
+                if (!usedLocalCache && allShardsLoaded) {
                     try {
                         localStorage.setItem(
                             GAME_DATA_CACHE_KEY,
