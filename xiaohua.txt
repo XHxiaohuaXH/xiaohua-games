@@ -2936,11 +2936,12 @@
 
                         if (currentGen !== fetchGeneration) return;
 
-                        // 分别处理每个分片，成功的单独更新缓存。
+                        // 分别处理每个分片，成功的更新缓存，失败的读取旧缓存。
                         shardResults.forEach((shard, index) => {
-                            if (shard && Array.isArray(shard.games)) {
-                                const fileName = dataFiles[index];
+                            const fileName = dataFiles[index];
 
+                            if (shard && Array.isArray(shard.games)) {
+                                // 在线加载成功：更新该分片的独立缓存。
                                 try {
                                     localStorage.setItem(
                                         GAME_DATA_CACHE_KEY + '_shard_' +
@@ -2954,11 +2955,36 @@
                                     // 分片缓存保存失败不影响正常加载。
                                 }
 
-                                // 按照 data_files 中的顺序追加游戏。
                                 data.games.push(...shard.games);
+
+                            } else {
+                                // 在线加载失败：尝试读取该分片以前的缓存。
+                                try {
+                                    const shardText = localStorage.getItem(
+                                        GAME_DATA_CACHE_KEY + '_shard_' +
+                                        encodeURIComponent(fileName)
+                                    );
+
+                                    if (!shardText) return;
+
+                                    const shardCache = JSON.parse(shardText);
+
+                                    if (
+                                        shardCache &&
+                                        shardCache.data &&
+                                        typeof shardCache.data === 'object' &&
+                                        !Array.isArray(shardCache.data) &&
+                                        Array.isArray(shardCache.data.games)
+                                    ) {
+                                        data.games.push(
+                                            ...shardCache.data.games
+                                        );
+                                    }
+                                } catch (e) {
+                                    // 单个分片旧缓存损坏不影响其他分片。
+                                }
                             }
                         });
-                    }
                 }
 
                 // 云端没有有效数据时，尝试读取主文件和各分片缓存。
