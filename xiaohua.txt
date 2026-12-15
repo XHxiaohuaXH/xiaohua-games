@@ -2874,7 +2874,6 @@
 
             activeController = new AbortController();
             const outerSignal = activeController.signal;
-            const attemptControllers = [];
 
             try {
                 // 获取主 JSON 文件，并比较三个数据源的版本号。
