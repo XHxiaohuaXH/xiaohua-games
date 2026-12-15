@@ -3202,6 +3202,31 @@
 
                                 allGames.push(...newGames);
 
+                                // 更新底部显示的游戏记录最新日期。
+                                const shardRecordDates = allGames
+                                    .flatMap(g => [
+                                        parseDate(g.date),
+                                        parseDate(g.update_date)
+                                    ])
+                                    .filter(Boolean);
+
+                                const shardNewestRecordDate = shardRecordDates.length
+                                    ? new Date(Math.max(...shardRecordDates))
+                                    : null;
+
+                                const shardLatestDateText = shardNewestRecordDate
+                                    ? [
+                                        shardNewestRecordDate.getFullYear(),
+                                        String(shardNewestRecordDate.getMonth() + 1).padStart(2, '0'),
+                                        String(shardNewestRecordDate.getDate()).padStart(2, '0')
+                                    ].join('-')
+                                    : '暂无';
+
+                                statusEl.textContent = statusEl.textContent.replace(
+                                    /^游戏记录最新日期：.*?（按新增\/更新日期统计）/,
+                                    `游戏记录最新日期：${shardLatestDateText}（按新增/更新日期统计）`
+                                );
+
                                 // 更新游戏列表、总数量和分页。
                                 try {
                                     renderGames();
