@@ -2893,6 +2893,9 @@
                 let usedLocalCache = false;
                 let cacheSavedAt = 0;
 
+                let dataFiles = [];
+                let shardPromises = [];
+
                 if (currentGen !== fetchGeneration) return;
 
                 // 主文件获取成功后，分别保存主文件和各个分片。
@@ -2910,7 +2913,7 @@
                         // 主文件缓存保存失败不影响正常加载。
                     }
 
-                    const dataFiles = Array.isArray(data.data_files)
+                    dataFiles = Array.isArray(data.data_files)
                         ? data.data_files.filter(file =>
                             typeof file === 'string' &&
                             file.trim() !== ''
@@ -2918,73 +2921,19 @@
                         : [];
 
                     if (dataFiles.length > 0) {
-                        // 并行加载所有分片，Promise.all 保留清单顺序。
-                        const shardResults = await Promise.all(
-                            dataFiles.map(fileName =>
-                                fetchJsonFile(
-                                    fileName,
-                                    currentGen,
-                                    outerSignal,
-                                    shard =>
-                                        shard &&
-                                        typeof shard === 'object' &&
-                                        !Array.isArray(shard) &&
-                                        Array.isArray(shard.games)
-                                )
+                        // 同时启动所有分片请求，但暂不等待结果。
+                        shardPromises = dataFiles.map(fileName =>
+                            fetchJsonFile(
+                                fileName,
+                                currentGen,
+                                outerSignal,
+                                shard =>
+                                    shard &&
+                                    typeof shard === 'object' &&
+                                    !Array.isArray(shard) &&
+                                    Array.isArray(shard.games)
                             )
                         );
-
-                        if (currentGen !== fetchGeneration) return;
-
-                        // 分别处理每个分片，成功的更新缓存，失败的读取旧缓存。
-                        shardResults.forEach((shard, index) => {
-                            const fileName = dataFiles[index];
-
-                            if (shard && Array.isArray(shard.games)) {
-                                // 在线加载成功：更新该分片的独立缓存。
-                                try {
-                                    localStorage.setItem(
-                                        GAME_DATA_CACHE_KEY + '_shard_' +
-                                        encodeURIComponent(fileName),
-                                        JSON.stringify({
-                                            savedAt: Date.now(),
-                                            data: shard
-                                        })
-                                    );
-                                } catch (e) {
-                                    // 分片缓存保存失败不影响正常加载。
-                                }
-
-                                data.games.push(...shard.games);
-
-                            } else {
-                                // 在线加载失败：尝试读取该分片以前的缓存。
-                                try {
-                                    const shardText = localStorage.getItem(
-                                        GAME_DATA_CACHE_KEY + '_shard_' +
-                                        encodeURIComponent(fileName)
-                                    );
-
-                                    if (!shardText) return;
-
-                                    const shardCache = JSON.parse(shardText);
-
-                                    if (
-                                        shardCache &&
-                                        shardCache.data &&
-                                        typeof shardCache.data === 'object' &&
-                                        !Array.isArray(shardCache.data) &&
-                                        Array.isArray(shardCache.data.games)
-                                    ) {
-                                        data.games.push(
-                                            ...shardCache.data.games
-                                        );
-                                    }
-                                } catch (e) {
-                                    // 单个分片旧缓存损坏不影响其他分片。
-                                }
-                            }
-                        });
                     }
                 }
 
@@ -3165,6 +3114,103 @@
                         '游戏列表渲染失败，请刷新页面或稍后重试。';
 
                     list.appendChild(errorBox);
+                }
+
+                // 主 JSON 已经显示，开始按顺序处理后台分片。
+                if (shardPromises.length > 0) {
+                    (async () => {
+                        for (let index = 0; index < shardPromises.length; index++) {
+                            if (currentGen !== fetchGeneration) return;
+
+                            const fileName = dataFiles[index];
+                            let shard = null;
+
+                            // 等待当前分片，单个分片失败不影响后续分片。
+                            try {
+                                shard = await shardPromises[index];
+                            } catch (e) {
+                                shard = null;
+                            }
+
+                            if (currentGen !== fetchGeneration) return;
+
+                            // 在线分片失败时，尝试读取该分片的本地缓存。
+                            if (!shard || !Array.isArray(shard.games)) {
+                                try {
+                                    const shardText = localStorage.getItem(
+                                        GAME_DATA_CACHE_KEY + '_shard_' +
+                                        encodeURIComponent(fileName)
+                                    );
+
+                                    if (shardText) {
+                                        const shardCache = JSON.parse(shardText);
+
+                                        if (
+                                            shardCache &&
+                                            shardCache.data &&
+                                            typeof shardCache.data === 'object' &&
+                                            !Array.isArray(shardCache.data) &&
+                                            Array.isArray(shardCache.data.games)
+                                        ) {
+                                            shard = shardCache.data;
+                                        }
+                                    }
+                                } catch (e) {
+                                    // 单个分片缓存损坏不影响其他分片。
+                                }
+                            } else {
+                                // 在线加载成功，更新该分片的独立缓存。
+                                try {
+                                    localStorage.setItem(
+                                        GAME_DATA_CACHE_KEY + '_shard_' +
+                                        encodeURIComponent(fileName),
+                                        JSON.stringify({
+                                            savedAt: Date.now(),
+                                            data: shard
+                                        })
+                                    );
+                                } catch (e) {
+                                    // 缓存保存失败不影响正常显示。
+                                }
+                            }
+
+                            if (currentGen !== fetchGeneration) return;
+
+                            // 追加当前分片的游戏。
+                            if (shard && Array.isArray(shard.games)) {
+                                const newGames = shard.games
+                                    .filter(g =>
+                                        g &&
+                                        typeof g === 'object' &&
+                                        !Array.isArray(g)
+                                    )
+                                    .map(g => ({
+                                        ...g,
+                                        name: typeof g.name === 'string'
+                                            ? g.name
+                                            : String(g.name ?? ''),
+                                        date: typeof g.date === 'string' ||
+                                            typeof g.date === 'number'
+                                            ? String(g.date)
+                                            : '',
+                                        update_date: typeof g.update_date === 'string' ||
+                                            typeof g.update_date === 'number'
+                                            ? String(g.update_date)
+                                            : '',
+                                        stars: g.stars ?? ''
+                                    }));
+
+                                allGames.push(...newGames);
+
+                                // 更新游戏列表、总数量和分页。
+                                try {
+                                    renderGames();
+                                } catch (e) {
+                                    console.error('【分片渲染失败】:', e);
+                                }
+                            }
+                        }
+                    })();
                 }
 
             } catch (err) {
