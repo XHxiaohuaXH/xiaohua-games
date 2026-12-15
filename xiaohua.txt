@@ -2895,6 +2895,43 @@
 
                 if (currentGen !== fetchGeneration) return;
 
+                // 主文件获取成功后，读取 data_files 并加载所有分片。
+                if (data) {
+                    const dataFiles = Array.isArray(data.data_files)
+                        ? data.data_files.filter(file =>
+                            typeof file === 'string' &&
+                            file.trim() !== ''
+                        )
+                        : [];
+
+                    if (dataFiles.length > 0) {
+                        // 并行加载所有分片，Promise.all 保留清单顺序。
+                        const shardResults = await Promise.all(
+                            dataFiles.map(fileName =>
+                                fetchJsonFile(
+                                    fileName,
+                                    currentGen,
+                                    outerSignal,
+                                    shard =>
+                                        shard &&
+                                        typeof shard === 'object' &&
+                                        !Array.isArray(shard) &&
+                                        Array.isArray(shard.games)
+                                )
+                            )
+                        );
+
+                        if (currentGen !== fetchGeneration) return;
+
+                        // 按照 data_files 中的顺序追加分片游戏。
+                        shardResults.forEach(shard => {
+                            if (shard && Array.isArray(shard.games)) {
+                                data.games.push(...shard.games);
+                            }
+                        });
+                    }
+                }
+
                 // 云端没有有效数据时，尝试读取本地缓存。
                 if (!data) {
                     try {
