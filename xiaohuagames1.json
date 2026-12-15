@@ -4,8 +4,8 @@
         {
             "name": "游戏名称1",
             "size": "10 GB",
-            "url_cloud": "网盘链接",
-            "url_baidu": "百度网盘链接",
+            "url_cloud": "网盘链接1",
+            "url_baidu": "百度网盘链接1",
             "description": "游戏介绍",
             "price": 4.5,
             "stars": "★★★★"
@@ -13,8 +13,8 @@
         {
             "name": "游戏名称2",
             "size": "20 GB",
-            "url_cloud": "网盘链接",
-            "url_baidu": "百度网盘链接",
+            "url_cloud": "网盘链接2",
+            "url_baidu": "百度网盘链接2",
             "description": "游戏介绍",
             "price": 6.5,
             "stars": "★★★★★"
@@ -22,8 +22,8 @@
         {
             "name": "游戏名称3",
             "size": "20 GB",
-            "url_cloud": "网盘链接",
-            "url_baidu": "百度网盘链接",
+            "url_cloud": "网盘链接3",
+            "url_baidu": "百度网盘链接3",
             "description": "游戏介绍",
             "price": 10.5,
             "stars": "★★★★★"
