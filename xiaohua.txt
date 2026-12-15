@@ -2892,12 +2892,24 @@
 
                 let usedLocalCache = false;
                 let cacheSavedAt = 0;
-                let allShardsLoaded = true;
 
                 if (currentGen !== fetchGeneration) return;
 
-                // 主文件获取成功后，读取 data_files 并加载所有分片。
+                // 主文件获取成功后，分别保存主文件和各个分片。
                 if (data) {
+                    // 单独保存主 JSON，避免后续合并分片时改变缓存内容。
+                    try {
+                        localStorage.setItem(
+                            GAME_DATA_CACHE_KEY,
+                            JSON.stringify({
+                                savedAt: Date.now(),
+                                data: JSON.parse(JSON.stringify(data))
+                            })
+                        );
+                    } catch (e) {
+                        // 主文件缓存保存失败不影响正常加载。
+                    }
+
                     const dataFiles = Array.isArray(data.data_files)
                         ? data.data_files.filter(file =>
                             typeof file === 'string' &&
@@ -2924,21 +2936,32 @@
 
                         if (currentGen !== fetchGeneration) return;
 
-                        // 检查分片是否全部加载成功。
-                        allShardsLoaded = shardResults.every(
-                            shard => shard && Array.isArray(shard.games)
-                        );
-
-                        // 按照 data_files 中的顺序追加分片游戏。
-                        shardResults.forEach(shard => {
+                        // 分别处理每个分片，成功的单独更新缓存。
+                        shardResults.forEach((shard, index) => {
                             if (shard && Array.isArray(shard.games)) {
+                                const fileName = dataFiles[index];
+
+                                try {
+                                    localStorage.setItem(
+                                        GAME_DATA_CACHE_KEY + '_shard_' +
+                                        encodeURIComponent(fileName),
+                                        JSON.stringify({
+                                            savedAt: Date.now(),
+                                            data: shard
+                                        })
+                                    );
+                                } catch (e) {
+                                    // 分片缓存保存失败不影响正常加载。
+                                }
+
+                                // 按照 data_files 中的顺序追加游戏。
                                 data.games.push(...shard.games);
                             }
                         });
                     }
                 }
 
-                // 云端没有有效数据时，尝试读取本地缓存。
+                // 云端没有有效数据时，尝试读取主文件和各分片缓存。
                 if (!data) {
                     try {
                         const cachedText = localStorage.getItem(
@@ -2963,6 +2986,41 @@
                                 data = cached.data;
                                 usedLocalCache = true;
                                 cacheSavedAt = cached.savedAt;
+
+                                // 根据主文件清单，读取各分片的独立缓存。
+                                const dataFiles = Array.isArray(data.data_files)
+                                    ? data.data_files.filter(file =>
+                                        typeof file === 'string' &&
+                                        file.trim() !== ''
+                                    )
+                                    : [];
+
+                                dataFiles.forEach(fileName => {
+                                    try {
+                                        const shardText = localStorage.getItem(
+                                            GAME_DATA_CACHE_KEY + '_shard_' +
+                                            encodeURIComponent(fileName)
+                                        );
+
+                                        if (!shardText) return;
+
+                                        const shardCache = JSON.parse(shardText);
+
+                                        if (
+                                            shardCache &&
+                                            shardCache.data &&
+                                            typeof shardCache.data === 'object' &&
+                                            !Array.isArray(shardCache.data) &&
+                                            Array.isArray(shardCache.data.games)
+                                        ) {
+                                            data.games.push(
+                                                ...shardCache.data.games
+                                            );
+                                        }
+                                    } catch (e) {
+                                        // 单个分片缓存损坏不影响其他分片。
+                                    }
+                                });
                             }
                         }
                     } catch (e) {}
@@ -2981,21 +3039,6 @@
                 unzipUrlSource = data.unzip_url_source === 'backup'
                     ? 'backup'
                     : 'primary';
-
-                // 只有云端获取成功时才更新本地缓存。
-                if (!usedLocalCache && allShardsLoaded) {
-                    try {
-                        localStorage.setItem(
-                            GAME_DATA_CACHE_KEY,
-                            JSON.stringify({
-                                savedAt: Date.now(),
-                                data: data
-                            })
-                        );
-                    } catch (e) {
-                        // 缓存保存失败不影响正常加载。
-                    }
-                }
 
                 customerServiceList = data.customerService
                     .filter(item =>
