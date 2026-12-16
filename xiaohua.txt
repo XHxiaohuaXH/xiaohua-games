@@ -1051,7 +1051,7 @@
     <div class="header-container">
         <h1>🌸 小花游戏 🌸</h1>
         <a href="https://vlink.cc/xhfx" target="_blank" rel="noopener noreferrer" class="btn-home">🏠 小花主页</a>
-        <button type="button" class="btn-settings-top" id="btnSettings"⚙️ 个人设置</button>
+        <button type="button" class="btn-settings-top" id="btnSettings">⚙️ 个人设置</button>
     </div>
     <div class="notice-wrapper">
         <button type="button" class="btn-customer-service" id="btnCustomerService">💬 客服</button>
@@ -1638,6 +1638,49 @@
 
         // 弹窗历史记录栈：支持多层弹窗逐级返回
         const modalHistoryStack = [];
+
+        // 统一处理所有弹窗的遮罩关闭，防止拖拽内容时误关闭弹窗。
+        let modalBackdropPointerState = null;
+
+        document.addEventListener('pointerdown', event => {
+            const target = event.target instanceof Element ? event.target : event.target?.parentElement;
+            const overlay = target?.closest('.modal-overlay');
+
+            modalBackdropPointerState = overlay
+                ? { overlay, downOnBackdrop: target === overlay, upOnBackdrop: false }
+                : null;
+        }, true);
+
+        document.addEventListener('pointerup', event => {
+            if (!modalBackdropPointerState) return;
+
+            const target = event.target instanceof Element ? event.target : event.target?.parentElement;
+            const overlay = target?.closest('.modal-overlay');
+
+            modalBackdropPointerState.upOnBackdrop =
+                overlay === modalBackdropPointerState.overlay && target === overlay;
+        }, true);
+
+        document.addEventListener('pointercancel', () => {
+            modalBackdropPointerState = null;
+        }, true);
+
+        // 在各弹窗原有关闭处理之前拦截拖拽产生的遮罩 click。
+        document.addEventListener('click', event => {
+            const target = event.target instanceof Element ? event.target : event.target?.parentElement;
+
+            if (target?.classList.contains('modal-overlay')) {
+                const state = modalBackdropPointerState;
+
+                if (state?.overlay === target && (!state.downOnBackdrop || !state.upOnBackdrop)) {
+                    pendingModalTrigger = null;
+                    event.preventDefault();
+                    event.stopImmediatePropagation();
+                }
+            }
+
+            modalBackdropPointerState = null;
+        }, true);
 
         // 记录最近一次真正触发操作的可点击元素中心。
         // 不在 click 事件结束时立刻清空：部分弹窗会先执行渲染/异步回调，
