@@ -1,0 +1,32 @@
+{
+    "data_version": 202612151244,
+    "games": [
+        {
+            "name": "游戏名称4",
+            "size": "10 GB",
+            "url_cloud": "网盘链接4",
+            "url_baidu": "百度网盘链接4",
+            "description": "游戏介绍",
+            "price": 4.5,
+            "stars": "★★★★"
+        },
+        {
+            "name": "游戏名称5",
+            "size": "20 GB",
+            "url_cloud": "网盘链接5",
+            "url_baidu": "百度网盘链接5",
+            "description": "游戏介绍",
+            "price": 6.5,
+            "stars": "★★★★★"
+        },
+        {
+            "name": "游戏名称6",
+            "size": "20 GB",
+            "url_cloud": "网盘链接6",
+            "url_baidu": "百度网盘链接6",
+            "description": "游戏介绍",
+            "price": 10.5,
+            "stars": "★★★★★"
+        }
+    ]
+}
