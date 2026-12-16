@@ -1051,7 +1051,7 @@
     <div class="header-container">
         <h1>🌸 小花游戏 🌸</h1>
         <a href="https://vlink.cc/xhfx" target="_blank" rel="noopener noreferrer" class="btn-home">🏠 小花主页</a>
-        <button type="button" class="btn-settings-top" id="btnSettings">⚙️ 个人设置</button>
+        <button type="button" class="btn-settings-top" id="btnSettings"⚙️ 个人设置</button>
     </div>
     <div class="notice-wrapper">
         <button type="button" class="btn-customer-service" id="btnCustomerService">💬 客服</button>
