@@ -2,7 +2,7 @@
     "_comment": "维护解压码：false/true=关/开，获取解压码链接：primary/backup=主链接/备用链接",
     "unzip_maintenance": false,
     "unzip_url_source": "primary",
-    "data_version": 202612211415,
+    "data_version": 202612220007,
     "data_files": [
         "xiaohuagames1.json"
     ],
@@ -686,13 +686,13 @@
         "url_unzip": "https://www.klgeek.com/i/1968540485",
         "url_unzip_backup": "https://8ma.co/res/1DVE7Y2M",
         "description": "由于列车上犯罪活动日益增加，警方启动了名为“卧底列车行动”的特别计划。成立了一支拥有超能力的新列车搜查官小队执行任务。\n\n其中一名主力搜查官梨奈被以海人为主的犯罪分子俘虏并失去了能力，但这并不会阻止她履行职责。\n\n她能否抓住海人及其同伙并恢复能力，还是会失败并放弃工作？\n\n诱饵痴汉搜查官和痴汉们战斗的色情游戏。抓住色狼来升级，重复游戏的话女主角会慢慢变得更强。\n\n一边巧妙地抵御色狼，一边逮捕在舞台终盘等待的boss吧！",
-        "version": "1.1.8",
+        "version": "1.18",
         "price": 4.5,
         "stars": "★★★"
     },
     {
         "name": "炽热迷情",
-        "size": "526 MB",
+        "size": "527 MB",
         "url_cloud": "https://caiyun.139.com/w/i/2prALegHGsMpg",
         "code_cloud": "z25m",
         "url_baidu": "https://pan.baidu.com/s/1BPHHT9DH6czkGJyhrb1vKw?pwd=q346",
@@ -700,7 +700,7 @@
         "url_unzip": "https://docs.qq.com/doc/DU0tzUmdSZnRFVGts",
         "url_unzip_backup": "https://docs.qq.com/doc/DU0tzUmdSZnRFVGts",
         "description": "主人公是一个人生的失败者，为了赢得[金钱和女人]，他挑战了最后一场赌博，赢得了在煤矿做一辈子奴隶的权利\n\n挑战地球上最大的赌场 “巴别”！！巴别只经营一种游戏，即 “JANKEN ”游戏，这是世界上最公平、最完美的平衡！\n\n用先进的心理战和运气赢得 [金钱、女人]。\n\n*使用剪刀、石头和梁牌进行游戏。\n\n*每人获得 2 张牌，共 6 张牌。\n\n*每回合提交 1 张牌决定输赢。\n\n*赢钱时，您会看到自己的赌注和事件的图像。\n\n*当你的赌注达到 0 美元时，你就输了。",
-        "version": "1.0",
+        "version": "1.0.0",
         "stars": "★★★"
     },
     {
@@ -710,20 +710,20 @@
         "url_unzip": "https://www.klgeek.com/i/1968474615",
         "url_unzip_backup": "https://8ma.co/res/D6303QXU",
         "description": "谋杀和神秘引导一位年轻的侦探调查一个邪教，并与一个犯罪组织擦肩而过。\n\n在一位天使和一群美女后宫的帮助下，接受挑战，\n\n拯救世界免受一个神秘威胁的侵害。\n\n为了让你的调查更加刺激和令人屏息，你将会遇见最迷人且独一无二的女性角色阵容，\n\n这是任何初级侦探都梦寐以求的。\n\n你会选择与一个性感的农场美女享受田野，还是与大教堂中的火辣修女一同犯罪？\n\n可能性很多，所有这些都将让你狂野不已！\n\n体验一个充满神秘、转折和震惊揭示的迷人故事！完成支线任务和互动事件，探索北桑蒂瓦最深层的秘密！\n\n收集并出售在古老废墟中找到的文物，装饰你的房子以征服性感女士的心，还有更多！\n\n阿在北桑蒂瓦的探险中，你将面临需要你证明自己的推理和侦探技能的谜题。\n\n当你解开它们时，你将解锁特殊奖励和额外内容！",
-        "version": "1.0.5",
+        "version": "1.05",
         "price": 9.5,
         "stars": "★★★★★",
         "versions": [
             {
-                "name": "创世秩序-PC版-12.4G",
-                "size": "12.4 GB",
+                "name": "创世秩序-PC版-22.8G",
+                "size": "22.8 GB",
                 "url_cloud": "https://caiyun.139.com/m/i?2gov6ftRP5knw",
                 "code_cloud": "owhm",
                 "url_baidu": "https://pan.baidu.com/s/1U596Q81uWwaHeattrGmNwQ?pwd=lwex"
             },
             {
-                "name": "创世秩序-安卓版-1.57G",
-                "size": "1.57 GB",
+                "name": "创世秩序-安卓版-1.83G",
+                "size": "1.83 GB",
                 "url_cloud": "https://caiyun.139.com/w/i/2gov6BvqgRHkr",
                 "code_cloud": "7e0p",
                 "url_baidu": "https://pan.baidu.com/s/1mVn5HbPB7hA7ue7gHAS9qw?pwd=j3ad"
@@ -732,7 +732,7 @@
     },
     {
         "name": "刺客",
-        "size": "4.1 GB",
+        "size": "4.17 GB",
         "url_cloud": "https://caiyun.139.com/m/i?2gov6SwxvHqoz",
         "code_cloud": "bivt",
         "url_baidu": "https://pan.baidu.com/s/1Wm8_pLL4uXU5QZQ9qmVIug?pwd=1lce",
@@ -744,24 +744,27 @@
         "stars": "★★★"
     },
     {
-        "name": "催眠1",
+        "name": "用洗脑APP肆意玩弄狂妄大小姐",
         "size": "2个版本",
         "preview": "https://pan.baidu.com/s/1c-jwGBWLpwpwIaYaQ35waw?pwd=8888",
-        "url_unzip": "https://docs.qq.com/doc/DU0tzUmdSZnRFVGts",
-        "url_unzip_backup": "https://docs.qq.com/doc/DU0tzUmdSZnRFVGts",
+        "url_unzip": "https://www.klgeek.com/i/1968530840",
+        "url_unzip": "https://8ma.co/res/J6FQ5R2G",
         "description": "出身名门的大小姐，学校校长的女儿！\n\n表面上装着优等生的样子，但在背后却是个将其他学生和和老师看作垃圾一样的狂妄性格！\n\n特别讨厌身为平民却进入贵族女校的异类主人公，一有机会就发起攻击!\n\n可是被拿到APP的主人公洗脑，身心都被调教……",
-        "version": "1.0.6",
-        "stars": "★★★",
+        "update_date": "2026-12-21",
+        "update_content": "・新增更新通知功能\n・修复问题",
+        "version": "1.2.4",
+        "price": 4.5,
+        "stars": "★★★★",
         "versions": [
             {
-                "name": "催眠1-PC版-935M",
+                "name": "洗脑APP-PC版-965M",
                 "size": "935 MB",
                 "url_cloud": "https://caiyun.139.com/m/i?2gov6ctCwAFei",
                 "code_cloud": "n4wo",
                 "url_baidu": "https://pan.baidu.com/s/1nz442r0JoECsUdgY4dcpqA?pwd=tq9i"
             },
             {
-                "name": "催眠1-安卓版-487M",
+                "name": "洗脑APP-安卓版-487M",
                 "size": "487 MB",
                 "url_cloud": "https://caiyun.139.com/w/i/2qidYMcjM6r3x",
                 "code_cloud": "4s77",
@@ -770,18 +773,33 @@
         ]
     },
     {
-        "name": "催眠2",
-        "size": "3.26 GB",
-        "url_cloud": "https://caiyun.139.com/w/i/2tyaq1eUUjWx6",
-        "code_cloud": "fbof",
-        "url_baidu": "https://pan.baidu.com/s/13qYITkN13gRB3_avcGSQdQ?pwd=7wfi",
+        "name": "洗脑APP清纯大小姐的堕落调教",
+        "size": "2个版本",
         "preview": "https://pan.baidu.com/s/1q0n2N_6rtLSM_YEOMpc8Ew?pwd=8888",
         "url_unzip": "https://www.klgeek.com/i/1968201440",
         "url_unzip_backup": "https://8ma.co/res/XGE17EVP",
-        "description": "相较于前作《催眠1》，本作全面升级！\n\n新增淫语、换装等系统及追加姿势，自由度大幅提升！\n\n调教系统\n\n・可在无人的走廊、教学楼后、体育仓库等各种场景中进行调教。\n\n・洗脑后，可以随意脱掉对方的衣服、让其穿上羞耻的装扮，并用成人玩具、手等自由玩弄。\n\n・通过点击操作脱/穿衣，可进行揉胸等触摸行为。\n\n・调教结束后会清除调教期间的记忆，调教环节终止。即使记忆被消除，随着身体逐渐被开发，对方的态度也会逐渐改变。\n\n・此外，根据调教方式，对方的反应也会逐渐发生变化。",
-        "version": "1.0.6",
+        "description": "相较于前作《用洗脑APP肆意玩弄狂妄大小姐》，本作全面升级！\n\n新增淫语、换装等系统及追加姿势，自由度大幅提升！\n\n调教系统\n\n・可在无人的走廊、教学楼后、体育仓库等各种场景中进行调教。\n\n・洗脑后，可以随意脱掉对方的衣服、让其穿上羞耻的装扮，并用成人玩具、手等自由玩弄。\n\n・通过点击操作脱/穿衣，可进行揉胸等触摸行为。\n\n・调教结束后会清除调教期间的记忆，调教环节终止。即使记忆被消除，随着身体逐渐被开发，对方的态度也会逐渐改变。\n\n・此外，根据调教方式，对方的反应也会逐渐发生变化。",
+        "update_date": "2026-12-21",
+        "update_content": "・结局后可仍进行存档\n・通过阴毛显示切换选项可重置已经被剃掉的毛毛\n・调整G点与宫颈范围，便于开发\n・阴道开发等级变化时断面图也将有所改变\n・补全英文、中文未翻译部分\n・新增韩语支持\n・针对Fanza网页云游β版调整UI\n・修复蹲姿时开腿导致的裙装穿模问题\n・修正派对礼服臀部穿模问题\n・修复过膝袜勒肉效果消失问题　修正过膝袜脱落位置偏移问题\n・修复调教双乳时未触发胸部高潮台词的问题\n・调整道具插入状态下切换自动模式时的显示效果\n・自动侧边栏UI显示优化\n・鞋子显示效果调整\n・床上高潮表情修正\n・其他细微问题修复\n・台词触发条件\n・教程显示条件",
+        "version": "1.2.1",
         "price": 4.5,
-        "stars": "★★★"
+        "stars": "★★★★",
+        "versions": [
+            {
+                "name": "洗脑APP2-PC版-2.37G",
+                "size": "2.37 GB",
+                "url_cloud": "https://caiyun.139.com/w/i/2tyaq1eUUjWx6",
+                "code_cloud": "fbof",
+                "url_baidu": "https://pan.baidu.com/s/13qYITkN13gRB3_avcGSQdQ?pwd=7wfi"
+            },
+            {
+                "name": "洗脑APP2-安卓版-1.01G",
+                "size": "1.01 GB",
+                "url_cloud": "https://caiyun.139.com/w/i/2zwSpHLB9pLt9",
+                "code_cloud": "zwme",
+                "url_baidu": "https://pan.baidu.com/s/1vo50l4eL45dB6eLUDujqOg?pwd=8888"
+            }
+        ]
     },
     {
         "name": "催眠卡片2",
