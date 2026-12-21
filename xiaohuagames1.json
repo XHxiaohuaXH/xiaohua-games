@@ -1,8 +1,8 @@
 {
-    "data_version": 202612151243,
+    "data_version": 202612151246,
     "games": [
         {
-            "name": "游戏名称1",
+            "name": "测试1",
             "size": "10 GB",
             "url_cloud": "网盘链接1",
             "url_baidu": "百度网盘链接1",
@@ -11,7 +11,7 @@
             "stars": "★★★★"
         },
         {
-            "name": "游戏名称2",
+            "name": "测试2",
             "size": "20 GB",
             "url_cloud": "网盘链接2",
             "url_baidu": "百度网盘链接2",
@@ -20,7 +20,7 @@
             "stars": "★★★★★"
         },
         {
-            "name": "游戏名称3",
+            "name": "测试3",
             "size": "20 GB",
             "url_cloud": "网盘链接3",
             "url_baidu": "百度网盘链接3",
