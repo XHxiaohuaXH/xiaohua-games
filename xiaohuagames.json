@@ -2,7 +2,7 @@
     "_comment": "维护解压码：false/true=关/开，获取解压码链接：primary/backup=主链接/备用链接",
     "unzip_maintenance": false,
     "unzip_url_source": "primary",
-    "data_version": 202612201930,
+    "data_version": 202612211415,
     "data_files": [
         "xiaohuagames1.json"
     ],
@@ -264,6 +264,7 @@
         "url_unzip": "https://docs.qq.com/doc/DU0tzUmdSZnRFVGts",
         "url_unzip_backup": "https://docs.qq.com/doc/DU0tzUmdSZnRFVGts",
         "description": "核心定位：角色定制优先于游戏性。\n\n这款游戏几乎没有剧情和事件推进。它的设计思路是省去传统成人游戏里“刷好感、走路线”的麻烦步骤，让玩家直接进入“造人—摆姿势—观看”的循环。\n\n无剧情：游戏没有故事线，官方定位就是“定制模拟器”。\n\n主要模式就是自定义角色、观赏模式以及成人互动模式。",
+        "version": "1.0",
         "stars": "★★★"
     },
     {
@@ -348,7 +349,9 @@
         "url_unzip_backup": "https://8ma.co/res/9NEA516P",
         "description": "本作是一款由3名角色组成队伍进行冒险的卡牌构筑型回合制战斗RPG。\n在途中强化、获得卡牌与装备并进行战斗，目标是攻略各关卡的最深处。\n\n■游戏要素\n・由多个关卡构成，各关卡中准备了战斗、事件、休息等各种展开\n・由众多卡牌构成的卡牌构筑\n・战斗为回合制战斗\n・通过途中事件或战斗胜利奖励强化卡组\n・若在战斗中败北，该次冒险的存档数据将被删除（需要重新开始冒险）\n\n■H要素\n・敌人施展的拘束攻击带来的战斗H是本作的主要要素\n・几乎所有敌人都拥有3种H动画\n・拥有拘束攻击的敌人可进行判别（敌人图标上带有爱心标记）\n・催淫攻击或被凌○时绝顶值会累积，积满至最大后会绝顶并进入倒地状态。\n・受到拘束攻击时，衣装的破损状态可在选项中设定为“部分破损”或“全裸”\n战斗H动画共有44种。",
         "date": "2026-09-29",
-        "version": "1.0.2",
+        "update_date": "2026-12-20",
+        "update_content": "・追加难度HARD\n・追加帧率上限设置选项\n・为塞蕾娜的“肾上腺素”附加【消灭】标签\n・弱化部分敌人的状态与行动模式",
+        "version": "1.0.3",
         "price": 4.5,
         "stars": "★★★★"
     },
@@ -403,6 +406,7 @@
         "url_unzip": "https://docs.qq.com/doc/DU0tzUmdSZnRFVGts",
         "url_unzip_backup": "https://docs.qq.com/doc/DU0tzUmdSZnRFVGts",
         "description": "玩法超级神奇的互动SLG游戏。\n\n游戏玩法是物理画线类，您可以发挥想象力，天马行空随意画线，\n\n利用线条和重力让代表主角和女孩的两个小球相遇是这款游戏的核心玩法。\n\n游戏共有60个关卡和12位妹子。画线游戏有趣又富有挑战，\n\n每关都提供贴心提示，点击画面右上角灯泡按钮就可以看到画线方法。\n\n游戏里模仿了聊天工具，展示了主角和女孩们网上聊天的简短搞怪剧情",
+        "version": "1.0",
         "stars": "★★★"
     },
     {
@@ -495,7 +499,7 @@
     },
     {
         "name": "白骑士调教",
-        "size": "211 MB",
+        "size": "213 MB",
         "url_cloud": "https://caiyun.139.com/w/i/2tQE9wuomK5vf",
         "code_cloud": "0xmv",
         "url_baidu": "https://pan.baidu.com/s/1M1GjpPiYcdvBlQktTtH2Zw?pwd=fhzm",
@@ -523,7 +527,7 @@
     },
     {
         "name": "半妖忍少女",
-        "size": "3.58 GB",
+        "size": "4.08 GB",
         "url_cloud": "https://caiyun.139.com/w/i/2nFZ87L6urjtg",
         "code_cloud": "al3m",
         "url_baidu": "https://pan.baidu.com/s/1NPDS9G5oKVXNFi9tuAPf5g?pwd=d2wp",
@@ -536,8 +540,8 @@
         "stars": "★★★★"
     },
     {
-        "name": "暴露小姐",
-        "size": "1.72 GB",
+        "name": "暴露的塞雷卡小姐",
+        "size": "1.71 GB",
         "url_cloud": "https://caiyun.139.com/m/i?2j3aintJtDmqs",
         "code_cloud": "s22x",
         "url_baidu": "https://pan.baidu.com/s/1YsVvuyHM-TfE9oy8CJ4sig?pwd=9uo6",
@@ -578,7 +582,7 @@
     },
     {
         "name": "爆裂少女",
-        "size": "665 MB",
+        "size": "671 MB",
         "url_cloud": "https://caiyun.139.com/m/i?2jexDxnWhwSmf",
         "code_cloud": "4m27",
         "url_baidu": "https://pan.baidu.com/s/1kdoUb-gH1kqSwmpYhjkMbA?pwd=ojh0",
@@ -605,7 +609,7 @@
     },
     {
         "name": "不做爱就不能出去",
-        "size": "320 MB",
+        "size": "323 MB",
         "url_cloud": "https://caiyun.139.com/m/i?2jexD5kVAfR6q",
         "code_cloud": "0wi6",
         "url_baidu": "https://pan.baidu.com/s/11GG59K3-XV6nwx9HSpV6QA?pwd=lh7e",
@@ -619,7 +623,7 @@
     },
     {
         "name": "插入",
-        "size": "839 MB",
+        "size": "840 MB",
         "url_cloud": "https://caiyun.139.com/m/i?2mknYSEx4jvwu",
         "code_cloud": "76eo",
         "url_baidu": "https://pan.baidu.com/s/1zjxKvg1bVJ0JW7cSOqI59w?pwd=k7br",
@@ -632,21 +636,20 @@
     },
     {
         "name": "缠绕触手",
-        "size": "609 MB",
+        "size": "610 MB",
         "url_cloud": "https://caiyun.139.com/w/i/2pU94xGWAmxl2",
         "code_cloud": "nk8w",
         "url_baidu": "https://pan.baidu.com/s/1Lkqi3mAyZpVZphNdVmd-0g?pwd=9tj7",
         "preview": "https://pan.baidu.com/s/1_gBpuWqSGZ0jtZDtHPsqcQ?pwd=8888",
-        "url_unzip": "https://www.klgeek.com/i/1968530840",
-        "url_unzip_backup": "https://8ma.co/res/J6FQ5R2G",
+        "url_unzip": "https://docs.qq.com/doc/DU0tzUmdSZnRFVGts",
+        "url_unzip_backup": "https://docs.qq.com/doc/DU0tzUmdSZnRFVGts",
         "description": "一位女冒险者闯入了你的巢穴，而作为触手的你，需要通过调教来获取一种能量，通过不断累积的能量解锁更多触手类型和自定义玩法...（互动游戏，几乎没文本）\n\n通过点击互动或者启动右边的自动模式来获得积分。积分可以在商店买各种物品，下面两个按钮可以调整穿搭或者触手的位置，积分满1万之后可以在主界面解锁另一个角色。一位女冒险者闯入了你的巢穴，而作为触手的你，需要通过调教来获取一种能量，通过不断累积的能量解锁更多触手类型和自定义玩法...（互动游戏，几乎没文本）\n\n通过点击互动或者启动右边的自动模式来获得积分。积分可以在商店买各种物品，下面两个按钮可以调整穿搭或者触手的位置，积分满1万之后可以在主界面解锁另一个角色。",
         "version": "1.4.3",
-        "price": 4.5,
         "stars": "★★★"
     },
     {
         "name": "超痴女仆2",
-        "size": "2.1 GB",
+        "size": "2.11 GB",
         "url_cloud": "https://caiyun.139.com/m/i?2gov6iu53fmwt",
         "code_cloud": "dwhv",
         "url_baidu": "https://pan.baidu.com/s/1kGqKnHff7ku_m9IkeVsy9g?pwd=97i5",
@@ -660,7 +663,7 @@
     },
     {
         "name": "沉睡羁绊",
-        "size": "2.55 GB",
+        "size": "2.53 GB",
         "url_cloud": "https://caiyun.139.com/m/i?2nc6qXDr2SBgg",
         "code_cloud": "dkcj",
         "url_baidu": "https://pan.baidu.com/s/1UgS_J1qmh4HoWaBXTSQxrA?pwd=hurl",
@@ -668,7 +671,9 @@
         "url_unzip": "https://docs.qq.com/doc/DU0tzUmdSZnRFVGts",
         "url_unzip_backup": "https://docs.qq.com/doc/DU0tzUmdSZnRFVGts",
         "description": "“从今天开始，要在这里住上一周呢。会发生些什么呢，真有点期待啊。”\n\n那么，这7天的夜晚究竟会发生什么呢？\n\n——不，倒不如说……我总觉得有什么东西即将开始。",
-        "version": "1.01",
+        "update_date": "2026-12-21",
+        "update_content": "-修正拍摄时的光源问题\n-修复夜间男性动画不显示的故障\n-修复FreeH模式下无法退出的问题\n-新增韩语支持\n-实装新游戏模式\n-修复多处故障",
+        "version": "1.21",
         "stars": "★★★"
     },
     {
