@@ -2,7 +2,7 @@
     "_comment": "维护解压码：false/true=关/开，获取解压码链接：primary/backup=主链接/备用链接",
     "unzip_maintenance": false,
     "unzip_url_source": "primary",
-    "data_version": 202612220007,
+    "data_version": 202612220112,
     "data_files": [
         "xiaohuagames1.json"
     ],
@@ -802,8 +802,8 @@
         ]
     },
     {
-        "name": "催眠卡片2",
-        "size": "1.07 GB",
+        "name": "催眠卡牌2",
+        "size": "1.08 GB",
         "url_cloud": "https://caiyun.139.com/m/i?2j3ai1s9n78ic",
         "code_cloud": "qi8m",
         "url_baidu": "https://pan.baidu.com/s/1EWrJtam710_FSdGqDveWUg?pwd=os8c",
@@ -811,13 +811,13 @@
         "url_unzip": "https://www.klgeek.com/i/1968277961",
         "url_unzip_backup": "https://8ma.co/res/SHKC8JDM",
         "description": "游戏介绍：玩家在随机生成的地图中，构筑卡组，并使用卡牌与女孩进行对战，使用不同的卡牌选择女孩的不同部位造成伤害。\n\n互动剧场\n\n对女孩催眠成功后，即可在剧场中进行互动。更换场景与灯光，营造氛围，尽情与女孩互动吧！\n\n床上互动\n\n催眠成功后，邀请女孩到房间里，给她穿上性感的服装或脱光她的衣服。给她一个色色按摩吧！",
-        "version": "1.0",
+        "version": "1.0.18",
         "price": 4.5,
         "stars": "★★★★"
     },
     {
         "name": "大侠狂想曲",
-        "size": "5.64 GB",
+        "size": "6.62 GB",
         "url_cloud": "https://caiyun.139.com/w/i/2xPCMFPf0osa8",
         "code_cloud": "k30t",
         "url_baidu": "https://pan.baidu.com/s/1se4vVkSW-4mJFTGmFIrQvw?pwd=8888",
@@ -826,7 +826,9 @@
         "url_unzip_backup": "https://8ma.co/res/C6L01JVY",
         "description": "融合了种田养成、冒险探索与恋爱剧情的武侠游戏。 你原本只是一个在村中平凡生活的少年，一次意外与妖相遇，命悬一线，幸得太玄剑宗弟子出手相救。\n\n自此，命运的齿轮开始转动。 你将踏入江湖，结识各路侠客，修炼心法，打通经脉，提升境界，从无名之辈成长为独当一面的强者。 在冒险途中，你会遇到命运各异的少女——有人清冷如霜，有人狡黠如狐，也有人心怀秘密。\n\n而你的出现，将改变她们的命运轨迹。\n\n在看似热闹多姿的江湖背后，却暗藏一场足以颠覆天下的阴谋…",
         "date": "2026-09-15",
-        "version": "26.9.3",
+        "update_date": "2026-12-22",
+        "update_content": "一 剧情调整\n1.对林瑶的剧情内容进行的优化和调整\n2.对剧情动画涉及到攻击和轻功添加了音效\n3.对小桃的立绘进行的优化\n4.对部分剧情病句和立绘缺失问题进行了优化\n\n二.任务调整\n1.对武学之路篇的任务进行了调整\n2.对剑宗篇的任务进行了调整和补充\n3.对皇宫篇的任务的进行了优化\n4.对林瑶篇的任务进行了调整\n\n三.战斗调整\n1.怪物的攻击判定和命中效果进行了调整和优化\n2.添加了战斗硬直的相关机制\n3.对矿洞2层的BOSS攻击机制进行了调整\n4.玩家命中怪物和暴击会有特效呈现\n\n四.其他\n1.优化了幽谷村房屋的碰撞体积\n2.优化了幽谷村的场景\n3.优化了工作台的碰撞体积\n4.优化了煤堆的碰撞体积\n5.增加了UI按钮的音效\n6.调整了部分道具的出售价格\n7.对功法的相关功能进行了优化\n8.矿洞2层右边的入口进行了优化",
+        "version": "26.12.15",
         "price": 6.5,
         "stars": "★★★★★"
     },
