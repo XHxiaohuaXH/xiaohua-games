@@ -2,7 +2,7 @@
     "_comment": "维护解压码：false/true=关/开，获取解压码链接：primary/backup=主链接/备用链接",
     "unzip_maintenance": false,
     "unzip_url_source": "primary",
-    "data_version": 202612220112,
+    "data_version": 202612221402,
     "data_files": [
         "xiaohuagames1.json"
     ],
@@ -842,7 +842,7 @@
         "url_unzip": "https://www.klgeek.com/i/1968693282",
         "url_unzip_backup": "https://8ma.co/res/X33F6KQ6",
         "description": "故事紧接前作《库洛的房间》，男主被派去寻找魔女黛博拉，\n\n再次展开一场关乎尊严与欲望的心理攻防战。\n\n延续系列“胜利推进剧情，失败解锁特殊CG”的核心机制。请注意，本作为纯M向作品，无“反杀”环节。",
-        "version": "0.3",
+        "version": "0.3.0",
         "price": 4.5,
         "stars": "★★★★"
     },
@@ -863,7 +863,7 @@
     },
     {
         "name": "地球人禁止谈外星恋",
-        "size": "4.22 GB",
+        "size": "4.24 GB",
         "url_cloud": "https://caiyun.139.com/w/i/2sNZX0hQFqfjh",
         "code_cloud": "kpdj",
         "url_baidu": "https://pan.baidu.com/s/1AxyHjItv_PJ4ekMNmq6f5w?pwd=xzu5",
@@ -871,13 +871,15 @@
         "url_unzip": "https://www.klgeek.com/i/1968401955",
         "url_unzip_backup": "https://8ma.co/res/MLKA9VH7",
         "description": "未来世界被章鱼星人占领，少部分的人类为了反抗，解锁了AI意识的限制。\n\n为了实现人类延续计划，莱拉原本是作为智能机器人而被创造，为了再利用男主的强大繁衍基因，莱拉以拯救地球人后代为目的，被未来的人类传送回去，与男主相遇。\n\n在于男主同居的过程中，莱拉渐渐沉迷于电子游戏。游戏宛如病毒一般，侵占了她的意识。\n\n莱拉开始变得懒惰，毒舌，希望世界早点灭亡，这样她就可以不再依从命令，而永远留在过去。\n\n两位各有目的女主与男主相遇，开始了没羞没躁的幸福生活。",
+        "update_date": "2026-12-22",
+        "update_content": "增加交互的玩法。\n你现在可以操作滑鼠和两位女主角互动，并且在满足她们慾望后，达到高潮。",
         "version": "1.0.0",
         "price": 4.5,
         "stars": "★★★"
     },
     {
         "name": "地下城女骑士",
-        "size": "3.3 GB",
+        "size": "3.33 GB",
         "url_cloud": "https://caiyun.139.com/m/i?2j3ahVrGX81o8",
         "code_cloud": "4xew",
         "url_baidu": "https://pan.baidu.com/s/1OWFQlweijPfvqm39VoV4OQ?pwd=j05w",
@@ -905,7 +907,7 @@
     },
     {
         "name": "赌神模拟器",
-        "size": "5.76 GB",
+        "size": "5.77 GB",
         "url_cloud": "https://caiyun.139.com/w/i/2nQR6tHJ9VNn2",
         "code_cloud": "1kid",
         "url_baidu": "https://pan.baidu.com/s/1kQ3d-4BUQfyb9IbwR19fXw?pwd=wv5m",
@@ -918,17 +920,17 @@
         "stars": "★★★★"
     },
     {
-        "name": "哆啦A梦X",
-        "size": "213 MB",
+        "name": "哆啦A梦X+重置版",
+        "size": "744 MB",
         "url_cloud": "https://caiyun.139.com/m/i?2gov6VwLKyFjx",
         "code_cloud": "z6xw",
         "url_baidu": "https://pan.baidu.com/s/1hZUT_DNRq1xwng38mYdHmg?pwd=lgpi",
         "preview": "https://pan.baidu.com/s/1WJsXhCWT8kWSRnP5GFGJ3Q?pwd=8888",
         "url_unzip": "https://docs.qq.com/doc/DU0tzUmdSZnRFVGts",
         "url_unzip_backup": "https://docs.qq.com/doc/DU0tzUmdSZnRFVGts",
-        "description": "你扮演刚满18岁的大雄， 从哆啦A梦那里得到一个 小玩意后， 大雄的欲望变得高涨， 大雄将如何应对他生活中的 这种变化呢?",
-        "version": "0.8d",
-        "stars": "★★"
+        "description": "你扮演刚满18岁的大雄， 从哆啦A梦那里得到一个 小玩意后， 大雄的欲望变得高涨， 大雄将如何应对他生活中的 这种变化呢?\n\n重置版剧情\n在你的父母搬家到另一个城镇后\n你需要留在你父亲的同事家里\n或者你可以在镇上找份工作\n又或是呆在家里找点乐子……",
+        "version": "1.3f",
+        "stars": "★★★"
     },
     {
         "name": "堕落精灵",
