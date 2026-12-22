@@ -2,7 +2,7 @@
     "_comment": "维护解压码：false/true=关/开，获取解压码链接：primary/backup=主链接/备用链接",
     "unzip_maintenance": false,
     "unzip_url_source": "primary",
-    "data_version": 202612230214,
+    "data_version": 202612230220,
     "data_files": [
         "xiaohuagames1.json"
     ],
@@ -969,12 +969,13 @@
         "code_cloud": "0xx7",
         "url_baidu": "https://pan.baidu.com/s/1PD-QgtoIQnK9E2NZlyxVlw?pwd=u7h5",
         "preview": "https://pan.baidu.com/s/1gV4uSDrFZXcJO8-mPGMcLg?pwd=8888",
-        "url_unzip": "https://docs.qq.com/doc/DU0tzUmdSZnRFVGts",
-        "url_unzip_backup": "https://docs.qq.com/doc/DU0tzUmdSZnRFVGts",
+        "url_unzip": "https://www.klgeek.com/i/1968907319",
+        "url_unzip_backup": "https://8ma.co/res/B4159KVT",
         "description": "扮演密斯卡托尼克大学神经生物学家安雅博士的助手，在孤悬于太阳系边缘的犹格斯星进行一系列第叁类接触研究。为了保护你的理智，安雅博士在你的前额叶植入了认知滤网 – 但它在让你免于疯狂的同时也扭曲了你的感官，导致实验过程在你看来像是群交AV和触手里番。但这没什么不好的…对吧",
         "update_date": "2026-12-22",
         "update_content": "新增：\n25个ADA的H场景\n新增地图：马努赛特河大坝\n新增若干服装\n新增摄影模式：现在你可以在游戏中的自定义菜单设置灯光，后处理和贴纸。\n新增超分设置\n服装的饰品类别被拆分为了面罩，项链，耳饰，发饰，其他五个种类。您现在可以同时装备多种饰品。\n现在可以在角色选单的服装列表中取消\"取消忽略\"，使该服装在涅梅迪旗舰店中的出现概率复原。\n改进：\n改进了手柄的操作模式\n重制了ADA的手部，脚部，面部等部位的模型及贴图\n重新设计了伊丽莎白圣娼套装的面部\n软阴影系统重构，现在头发和透明布料产生的阴影不会再马赛克化\n优化了网络连接协议以降低延迟并大幅提升了在多人地图里开启勿扰模式时的帧数\n改进了灯光系统和镜头操作模式\n优化了软体物理和水体解算，显着降低多人场景下的性能开销\n优化了半透明织物和丝袜的表现效果\n优化了ADA的脂肪物理动态，Ada的肌肉现在会随动作产生更自然的变形\n「高级物理模拟」的测试工作已经完成并全部迁移至GPU解算，现在此选项恒定开启，开关选项从设置里移除\n合并了Steam和Patreon的用户账号信息\n显着降低了UI的显存占用\n一些UI和UX的杂项改进\n修复：\n修复部分服装穿模，解决了一些服装贴图无法正常载入的问题\n修复部分男性角色无法选择仅显示性器的问题\n杂项动作修复\n一些杂项BUG修复",
         "version": "0.9.1",
+        "price": 6.5,
         "stars": "★★★★★"
     },
     {
