@@ -2,7 +2,7 @@
     "_comment": "维护解压码：false/true=关/开，获取解压码链接：primary/backup=主链接/备用链接",
     "unzip_maintenance": false,
     "unzip_url_source": "primary",
-    "data_version": 202612230224,
+    "data_version": 202612231354,
     "data_files": [
         "xiaohuagames1.json"
     ],
@@ -605,7 +605,7 @@
         "description": "沉浸于Leo的世界，体验互动式场景!\n\n你将深入一段惊险刺激的剧情，跟随一群秘密特工，执行危险而隐秘的任务。\n\n他们的旅程充满悬念、阴谋和激情。作为主角，你将与\n\n一群美艳动人的亚洲女性为伴，\n\n她们个性鲜明，魅力十足，各怀心思。",
         "version": "0.3",
         "price": 4.5,
-        "stars": "★★★"
+        "stars": "★★★★"
     },
     {
         "name": "不做爱就不能出去",
@@ -619,7 +619,7 @@
         "description": "在奇幻世界中，玩家将被关进一个与精灵、修道女和兽人少女不做爱就不能出去的房间内。  \n\n你还可以体验到触手怪物和经典哥布林带来的亲密互动。  \n\n本作支持原创角色及房间模型（部分小物件除外），整体风格更偏向绅士风范，而非纯粹的游戏性。\n\n三位美女登场，各自拥有两个结局，合计共七种结局。  \n\n如果你希望看到不仅有触手，还有与男性亲密互动的内容，那么这款游戏绝对值得一看。",
         "version": "1.0",
         "price": 6.5,
-        "stars": "★★★★★"
+        "stars": "★★★★"
     },
     {
         "name": "插入",
@@ -1085,7 +1085,7 @@
     },
     {
         "name": "奉课后轮奸中毒",
-        "size": "7.5 GB",
+        "size": "7.54 GB",
         "url_cloud": "https://caiyun.139.com/m/i?2gov6iu53frl8",
         "code_cloud": "66me",
         "url_baidu": "https://pan.baidu.com/s/1u-p9RyLAyG0pP3M-7sn_Dw?pwd=4ftx",
@@ -1099,7 +1099,7 @@
     },
     {
         "name": "扶她女仆后宫",
-        "size": "2.3 GB",
+        "size": "2.35 GB",
         "url_cloud": "https://caiyun.139.com/m/i?2j3aiasQthHqb",
         "code_cloud": "4z5v",
         "url_baidu": "https://pan.baidu.com/s/1jlEkxPsTS3yCOj5gmknMag?pwd=ka96",
@@ -1113,7 +1113,7 @@
     },
     {
         "name": "福瑞岛",
-        "size": "3.3 GB",
+        "size": "4.75 GB",
         "url_cloud": "https://caiyun.139.com/m/i?2gR34Lr3agF8t",
         "code_cloud": "lhee",
         "url_baidu": "https://pan.baidu.com/s/1RKyVkuaHDGqr-SaU5mIwhQ?pwd=gd1v",
@@ -1121,7 +1121,9 @@
         "url_unzip": "https://docs.qq.com/doc/DU0tzUmdSZnRFVGts",
         "url_unzip_backup": "https://docs.qq.com/doc/DU0tzUmdSZnRFVGts",
         "description": "作品概要\n\n本作是以一个狩猎世界的孤岛作为舞台的SF动作游戏。\n玩家将成为领袖，目标是率领己方单位完成任务。\n己方单位将自主行动，与复数个敌方单位展开多人战斗。\n作为色情要素，玩家可以与雌性单位交配，若使对方高潮，将会改变亲密度，甚至化敌为友。\n\n～故事～\n\n猫型外星人Nekotto在一次宇宙航行中，在靠近某颗行星的时候发生事故，迫降在一座海洋上的孤岛。\n在迫降的过程中，飞船的零件散落在岛上各处。你必须在收集飞船零件的同时，一边狩猎动物，获取生物燃料，一边与当地人战斗，最终逃出这颗星球。",
-        "version": "1.21",
+        "update_date": "2026-12-23",
+        "update_content": "- 修复了在特定降水概率和气温条件下，天气变化时画面会冻结的问题。\n- 修复了因季节和气温条件导致雨天或雷雨可能长期不发生的问题。\n- 修改了“游戏设置”中降水概率的显示方式。\n- 修复了当“游戏设置”和存档数据满足特定条件时，当地人会在教程结束后立即前来袭击的问题。\n- 修改为当地人不会再对罗孚车采取防御行动。\n- 修复了敌人背着其他单位时，极少数情况下会无法攻击该敌人的问题。\n- 禁用了游戏中柱子拘束体位的腿部IK。\n- 修复了 Karin 的泳装裆布始终处于错位状态的问题。\n- 修改为穿着破旧衣服的女性 Nekotto 返回友方阵营时，不会再自动换上休闲服。\n- 修改为即使尚未获得服装，只要附近有穿着破旧衣服的女性单位，也会显示服装更换面板。",
+        "version": "1.63",
         "stars": "★★★"
     },
     {
@@ -1140,7 +1142,7 @@
     },
     {
         "name": "格斗天使",
-        "size": "4 GB",
+        "size": "4.12 GB",
         "url_cloud": "https://caiyun.139.com/m/i?2gov6VwLKyL6n",
         "code_cloud": "w0m5",
         "url_baidu": "https://pan.baidu.com/s/1XrVCjNYY1IQ06HPOk-4bmQ?pwd=b95v",
@@ -1152,23 +1154,23 @@
         "stars": "★★★"
     },
     {
-        "name": "隔壁美艳人妻",
-        "size": "13 GB",
+        "name": "隔壁的美艳人妻",
+        "size": "13.1 GB",
         "url_cloud": "https://caiyun.139.com/m/i?2iN0a9cmfu2r8",
         "code_cloud": "wryw",
         "url_baidu": "https://pan.baidu.com/s/1iDxh_D6I-MkGK3M_tAe9Qg?pwd=3j99",
         "preview": "https://pan.baidu.com/s/1sTyIo-RnL30ZxC0GFhvFkw?pwd=8888",
         "url_unzip": "https://www.juhedu.top/i/1968798688",
         "url_unzip_backup": "https://8ma.co/res/09ZQ17PK",
-        "update_date": "2026-9-13",
         "description": "玩家将扮演一名叫做迪克的鲁蛇，某日，发现隔壁竟然搬来一位姿容绝妙的人妻！ 让身为小小鲁蛇的你，从裤裆里隆起大大的梦！\n透过绝对没有法律责任的商店取得各种技能及道具， 一步步贴近隔壁人妻的生活，同时找寻机会满足她寂寞难耐的慾望！\n\n♡盗摄♡\n潜入人妻家中装设摄影机，并回家欣赏她不为人知的一面。\n偷窃 从乐天又漫不经心的她家里，摸走具有价值的家当。 也能挑战开锁，试图找出更具价值的物品，或是拿走她的衣物回家做收藏。\n\n♡下药♡\n将从网路商店买到的药物投入杯中，等待时机到来在她家各处与她蒿蒿爽爽！\n\n♡约会系统♡\n提升自我，并利用APP和其他女性来场「意外的」豔遇，用物理方式填满她们的寂寞。",
-        "update_content": "本次更新内容：\n修复了3P约会中1P/2P切换按钮的异常问题。\n修复了部分姿势的动作异常与穿模问题。\n修复了部分机翻多语言文本错误。",
-        "version": "1.8.14",
+        "update_date": "2026-12-23",
+        "update_content": "本次更新修复了衣柜饰品的问题，改善了部分画面效果，并降低了凯琳家客厅的光照内存占用。\n问题修复\n修复重新打开衣柜后，饰品的位置、角度和大小被重置的问题。\n翅膀饰品现在会自动配对或左右搭配，并修复了部分旧存档中两侧翅膀迭在同一边的问题。\n画面与性能优化\n改善了部分角色、服装及道具的显示效果。\n降低了凯琳家客厅的光照内存占用，并微调了室内亮度。",
+        "version": "1.9.12",
         "price": 6.5,
-        "stars": "★★★"
+        "stars": "★★★★"
     },
     {
-        "name": "隔壁女主播",
+        "name": "隔壁的女主播",
         "size": "20.7 GB",
         "url_cloud": "https://caiyun.139.com/w/i/2nQQToKd1qn8c",
         "code_cloud": "kjdv",
@@ -1177,7 +1179,7 @@
         "url_unzip": "https://www.juhedu.top/i/1968860043",
         "url_unzip_backup": "https://8ma.co/res/MEZD8L8J",
         "description": "◆故事\n你是一个生活索然无味的普通工程师，每天早上的期待就是深夜打开电脑，准时收看色情女主播「羽月」的直播，让女主播的声音与色情的肉体掩盖你心中的空洞。但在某一个平凡无奇的上班日，羽月意外走进了你的生活，跟随她脚步而来的，是种种你从未预料过的奇遇与意外……\n平凡的生活变得不再平凡，小小的奇幻感填进了日常的空隙。一个对世界来说无关紧要，但对你而言不可思议的故事即将展开……\n理性和冒险、良心与罪恶、思考与莽撞，在各式各样的选择之间，试着找出能撬开女性芳心的关键路线吧？ 你是否能找到羽月真正重视的事物呢？\n\n◆特色系统\n◇在环境设定里能打开全CG模式,自由浏览HCG\n◇在3D动画中切换数种视角，从最佳角度欣赏女性之美\n◇无时间限制，轻松游玩\n\n◆玩法\n◇偷窥、拜访、拍直播、安排行程……透过各种方式，与四名女主角培养关系\n◇从对话选项到良心的增减，在各种分歧中掌握通往理想的关键路线！\n\n◆游戏特色\n◇色情直播、野外露出、左拥右抱，超过20个不同的动态CG\n◇游戏文本超过10万字\n◇一位主要女主角及叁位女配角等待你的攻略\n◇故事推进剧情向，喜剧题材的游戏\n◇每一名女角色都有两种结局，全看你的良心与选择",
-        "version": "1.0.6",
+        "version": "1.06",
         "price": 6.5,
         "stars": "★★★★"
     },
