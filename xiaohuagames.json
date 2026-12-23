@@ -2,7 +2,7 @@
     "_comment": "维护解压码：false/true=关/开，获取解压码链接：primary/backup=主链接/备用链接",
     "unzip_maintenance": false,
     "unzip_url_source": "primary",
-    "data_version": 202612240005,
+    "data_version": 202612240357,
     "data_files": [
         "xiaohuagames1.json"
     ],
@@ -1458,7 +1458,7 @@
     },
     {
         "name": "火辣爱欲",
-        "size": "1.1 GB",
+        "size": "1.15 GB",
         "url_cloud": "https://caiyun.139.com/m/i?2gov6ctCwAZif",
         "code_cloud": "zqha",
         "url_baidu": "https://pan.baidu.com/s/1-QVlWTc9gOTSam1R3RL-iw?pwd=8rle",
@@ -1471,7 +1471,7 @@
     },
     {
         "name": "激情之风",
-        "size": "10 GB",
+        "size": "10.7 GB",
         "url_cloud": "https://caiyun.139.com/w/i/2prALegHGU1kl",
         "code_cloud": "cji2",
         "url_baidu": "https://pan.baidu.com/s/1NgX53_ga_WUf8XCnTHlMSQ?pwd=ilqb",
@@ -1479,12 +1479,12 @@
         "url_unzip": "https://www.juhedu.top/i/1968053456",
         "url_unzip_backup": "https://8ma.co/res/N5SB834Z",
         "description": "你在大城市出生长大，生活在一个相当富裕的家庭，你从来不需要任何东西。\n不过，尽管如此，你并没有变成一个被宠坏的孩子，而是把你的一生都献给了学习……\n学习如何喝酒而不醉，如何举办盛大的派对，以及享受富裕生活的所有其他乐趣。\n现在，你所拥有的只是一家普通的酒店。\n在一个沉闷无聊的小镇里，有一群美女，其中一些甚至在您的工作中。\n如果你的家人惊讶于如此快速的进步并相信你的才华，让你自由，那会很酷……但是……这是你的家族企业，这只是你旅程的开始……\n你能重获新生吗？家人的信任，同时成为您员工的权威和工作之外的魅力？全取决于你。:",
-        "version": "9.00",
+        "version": "9.01",
         "price": 4.5,
         "stars": "★★★★"
     },
     {
-        "name": "极乐妹土",
+        "name": "极乐妹土3",
         "size": "4.25 GB",
         "url_cloud": "https://caiyun.139.com/w/i/2qidYWd0M3Jh8",
         "code_cloud": "iqn8",
@@ -1507,6 +1507,8 @@
         "url_unzip": "https://www.juhedu.top/i/1968130098",
         "url_unzip_backup": "https://8ma.co/res/MG1E6KT0",
         "description": "《极品采花郎》是一款中国古风恋爱模拟游戏。\n你扮演的主角穿越到了异世界的一家医馆杂役铁柱的身上。\n为了返回现世，你需要达成一些特殊条件。\n玩家透过情节的发展，在游戏中逐步与各色美女培养感情，\n进而渐渐发展出愈来愈深入的亲密关系。\n过程中，可进行采集、制作、建造、种植、锻炼等行为推进游戏进程；\n更有特色玩法调教可与美女互动。游戏特色：\n◆ 多位可攻略的女性角色\n◆ 丰富的亲密动作设计\n◆ 拟真的自然环境，精心设计的全3D国风世界\n◆ 动态光影，昼夜变化\n◆ 丰富的系统，游泳、采集、采矿、伐木、种植等\n◆ 特色玩法“调教”快速培养亲密度你扮演的主角穿越到了异世界的一家医馆杂役铁柱的身上。\n为了返回现世，你需要达成一些特殊条件。\n在达成条件的过程中，你将与美女们朝夕相处一段时日。\n期间你会了解她们的故事，满足她们的需求，逐渐深入地发展亲密关系。",
+        "update_date": "2026-12-24",
+        "update_content": "修复已知BUG。\n修复多人场景时，更换服饰时会出现2人同时更换的问题\n修复黑白无常3P时，内射后体液贴图异常\n修复慕容嫣在黑沼泽的野战中，夜袭体位高度异常\n优化行宫野战点的场景UI位置\n优化部分细节",
         "version": "2.1.0",
         "price": 11.5,
         "stars": "★★★★★★"
