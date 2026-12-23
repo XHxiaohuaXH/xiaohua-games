@@ -2,7 +2,7 @@
     "_comment": "维护解压码：false/true=关/开，获取解压码链接：primary/backup=主链接/备用链接",
     "unzip_maintenance": false,
     "unzip_url_source": "primary",
-    "data_version": 202612231354,
+    "data_version": 202612240005,
     "data_files": [
         "xiaohuagames1.json"
     ],
@@ -1198,7 +1198,7 @@
     },
     {
         "name": "股市淫狼",
-        "size": "1 GB",
+        "size": "1.02 GB",
         "url_cloud": "https://caiyun.139.com/m/i?2gov6Yx04vRan",
         "code_cloud": "g6z6",
         "url_baidu": "https://pan.baidu.com/s/1a0jjXvDa6HsdJbpwCT3pww?pwd=5eao",
@@ -1211,7 +1211,7 @@
     },
     {
         "name": "归巢",
-        "size": "4.2 GB",
+        "size": "4.19 GB",
         "url_cloud": "https://caiyun.139.com/m/i?2gov6Lw602Uzn",
         "code_cloud": "vk3s",
         "url_baidu": "https://pan.baidu.com/s/1KQFSeaIKpW7D8qkbZSrhKQ?pwd=7667",
@@ -1224,7 +1224,7 @@
     },
     {
         "name": "龟男复仇记",
-        "size": "674 MB",
+        "size": "676 MB",
         "url_cloud": "https://caiyun.139.com/w/i/2pU94XJJqZAem",
         "code_cloud": "p6r3",
         "url_baidu": "https://pan.baidu.com/s/1XMCuy8ENsrIgECugZfWCrw?pwd=ljnz",
@@ -1266,7 +1266,7 @@
     },
     {
         "name": "好色管家俏姐妹",
-        "size": "546 MB",
+        "size": "547 MB",
         "url_cloud": "https://caiyun.139.com/w/i/2oxwDP4bHjk5w",
         "code_cloud": "215r",
         "url_baidu": "https://pan.baidu.com/s/1dMWAzoKcN20iFsdXRNC8Cw?pwd=vywq",
@@ -1292,8 +1292,8 @@
         "stars": "★★★"
     },
     {
-        "name": "和妹妹的新生活",
-        "size": "667 MB",
+        "name": "和妹妹一起新生活",
+        "size": "668 MB",
         "url_cloud": "https://caiyun.139.com/w/i/2ygb6ifQqQk13",
         "code_cloud": "084t",
         "url_baidu": "https://pan.baidu.com/s/18WAefRTz_iU63Ub2AzjJPg?pwd=8888",
@@ -1307,8 +1307,8 @@
         "stars": "★★★★"
     },
     {
-        "name": "和妹妹同居生活",
-        "size": "1.77 GB",
+        "name": "和妹妹的秘密同居生活",
+        "size": "2.36 GB",
         "url_cloud": "https://caiyun.139.com/w/i/2qidYFbTNHV6m",
         "code_cloud": "ubrd",
         "url_baidu": "https://pan.baidu.com/s/1_ZBemrCDxUoX0h_udItWvA?pwd=xwfl",
@@ -1316,12 +1316,14 @@
         "url_unzip": "https://www.juhedu.top/i/1968211500",
         "url_unzip_backup": "https://8ma.co/res/RYGN290R",
         "description": "在宁静小镇的一角，以父母长期出差为契机——\n你（哥哥）与年纪相差颇大的妹妹「美羽」开始了二人同居生活。\n在堆积如山的平凡日常中，通过对话与互动，彼此心灵与身体的距离都逐渐靠近。\n虽然是个腼腆认真的姑娘，却总在不经意间毫无防备的美羽。\n在与她共度的时光里，那些微不足道的小事与特殊事件，终将编织成甜蜜温柔的「恩爱缠绵」时光。\n提升好感度，开启成人剧情…\n支持换装、多种体位，更可查看剖面图\n通过大量亲密互动获取技能，解锁更多玩法！\n亲密关系达成后，解锁多场景激情玩法！",
-        "version": "1.0",
+        "update_date": "2026-12-23",
+        "update_content": "加强连点限制、修正多处场景操作，并整理追加内容相关提示。另有描绘本篇之后故事的追加包。",
+        "version": "1.1.3",
         "price": 4.5,
         "stars": "★★★★"
     },
     {
-        "name": "和小萌同居生活",
+        "name": "和小萌的同居生活",
         "size": "1.67 GB",
         "url_cloud": "https://caiyun.139.com/m/i?2jexDunGYqujd",
         "code_cloud": "03gh",
@@ -1336,7 +1338,7 @@
     },
     {
         "name": "盒中少女",
-        "size": "680 MB",
+        "size": "682 MB",
         "url_cloud": "https://caiyun.139.com/w/i/2xop2wbLC1Vzn",
         "code_cloud": "lt7a",
         "url_baidu": "https://pan.baidu.com/s/19o_w-obPNOZLutoh7YAd2Q?pwd=8888",
@@ -1364,7 +1366,7 @@
     },
     {
         "name": "黑衣跟踪者",
-        "size": "3.6 GB",
+        "size": "3.67 GB",
         "url_cloud": "https://caiyun.139.com/m/i?2gov6ftRP4Rig",
         "code_cloud": "x0qb",
         "url_baidu": "https://pan.baidu.com/s/1ePNVZtYlsobXHuFyxoUDgQ?pwd=drt2",
@@ -1378,7 +1380,7 @@
     },
     {
         "name": "后宫绮梦",
-        "size": "4.46 GB",
+        "size": "2.03 GB",
         "url_cloud": "https://caiyun.139.com/w/i/2yA8uPxKGh3j5",
         "code_cloud": "kzvb",
         "url_baidu": "https://pan.baidu.com/s/1WReBdiUIIT7U-lLAD6-oyA?pwd=8888",
@@ -1386,14 +1388,16 @@
         "url_unzip": "https://www.juhedu.top/i/1968123490",
         "url_unzip_backup": "https://8ma.co/res/17NK6U1G",
         "description": "游戏介绍：\n《后宫绮梦》是一款成人视觉小说游戏—— 你将化身为一名宫廷太医，踏入充满倾城绝色与致命陷阱的帝国后宫之中。\n运用你的医疗技术诊断奇症，调配药方；再提升好感，撩拨芳心。\n还别忘了在缠绵与背叛之中，揭开层层阴谋，在天朝核心内留下你的存亡传奇。\n欢迎来到帝王后宫！\n帝王后宫，群芳毕至。她们来自八方王域里皆是禁欲暗涌，秘辛交织之地。\n一场变故改变了一切——年少有为，深受爱戴的皇上突然驾崩，举国陷入悲痛哀悼，而他留下的帝国核心之后宫却无人守护。\n八方王域陷入存亡之际，命运将身为年少医者的你，引至天朝核心。你的使命，就是守护这帝国里最性感娇艳，却也最危险致命的群芳。\n你能否疗愈美人身疾，也抚慰她们的心魂？\n你将令谁为你沉沦，又终将败于谁的魅惑？\n你能否揭破重重阴谋，在生死局里存活下去，甚至执掌天朝权柄？\n按摩疗愈、秘制药汤、隐秘私约、以及阴谋算计——都在后宫宫廷内等待着你。诱惑，治愈，探索。\n\n游戏特色：\n奇幻的古代亚洲背景\n个性独特的火辣女孩\n精美的亚洲风格美术\n大量H场景，全程动画与配音\n多种基于文字的迷你游戏\n6种不同的结局\n游戏中有可选的男娘和扶她角色：你可以选择是否观看与她们的H场景\n后宫静待着它的新主",
+        "update_date": "2026-12-23",
+        "update_content": "窗外雪花飞舞（如果你的窗户外有棕榈树，那就发挥你的想象力吧）。空气中已弥漫着浓浓的节日氛围，这意味着正是开启温馨冬日冒险的最佳时机！\n还有什么比全新圣诞DLC更能庆祝节日的呢——《冰封的情欲》！我们为游戏注入了一丝节日魔法，为你准备了丰富内容：一篇短篇故事、全新场景、刺激新卡牌，以及应景的冬日背景，让你尽情沉浸于一年中最充满魔力的时光！\n那就坐舒服点，拿上你最爱的小零食，一起来看看这次更新吧！",
         "date": "2026-10-21",
-        "version": "1.4.12",
+        "version": "1.5.18",
         "price": 6.5,
         "stars": "★★★★★"
     },
     {
-        "name": "狐娘性农场",
-        "size": "5.41 GB",
+        "name": "狐娘的性爱农场",
+        "size": "5.49 GB",
         "url_cloud": "https://caiyun.139.com/w/i/2rJV7UuBW8zfz",
         "code_cloud": "eacg",
         "url_baidu": "https://pan.baidu.com/s/1_8ZqFkVX2WHCix5tZ8X5pA?pwd=4chb",
@@ -1401,7 +1405,9 @@
         "url_unzip": "https://www.juhedu.top/i/1968243275",
         "url_unzip_backup": "https://8ma.co/res/D94500FX",
         "description": "---游戏简介---\n你来到一处远离城镇的偏远地区打算过上隐居的生活。\n意外的发现了一栋废弃的小屋，便打算在此定居。\n突然屋外传来呼救的声音，在这一刻，你幸福的未来开始转动了。\n\n---游戏特点---\n★游戏为经营模拟游戏，你需要从农作，伐木，挖矿等行为来获取资源，发展你的居所，并与5个主要角色培养感情，来添加生活的乐趣以及协助你的工作。\n★照顾好她们的物质上的需求，包含睡眠与食物，并且发展科技，来获取更多种类的资源。\n★你会建造多种自动化的设施，来加快你收集资源的速度。\n★并规划电路连接高科技设备，让一切能够顺利运作。\n★另外捕抓一些兔子吧。\n★让牠们在你的设施上进行劳役。\n★战斗也是必须的，除了抵御进犯的虫群，也要面对强大的生物，在这陌生环境下生存下去。\n★制作更精良的武器，搭起防御线。\n★让枪口的弹丸撕裂牠们的坚壳。",
-        "version": "121208",
+        "update_date": "2026-12-23",
+        "update_content": "1.修复洒水器的修复动画\n2.分裂护符伤害丢失问题\n3.因为家畜上限值变动导致无法繁殖的问题",
+        "version": "260624b",
         "price": 4.5,
         "stars": "★★★★"
     },
@@ -1421,7 +1427,7 @@
     },
     {
         "name": "户外露出少女莉娜",
-        "size": "1.84 GB",
+        "size": "1.85 GB",
         "url_cloud": "https://caiyun.139.com/w/i/2nFZ8aLjHMxt5",
         "code_cloud": "f4k0",
         "url_baidu": "https://pan.baidu.com/s/1AwQDyynzaWkgueqqAURFXQ?pwd=2wu3",
@@ -1429,7 +1435,9 @@
         "url_unzip": "https://www.juhedu.top/i/1968728288",
         "url_unzip_backup": "https://8ma.co/res/LGDP5PTE",
         "description": "莉娜似乎觉醒了户外露出的性癖\n出于兴趣而踏入户外的莉娜。\n一开始，我们会从非常小的露出开始，但欲望逐渐变得强烈——\n不要被任何人发现，尽情享受户外露出吧。\n可以变更装备变得更加激烈的身姿，也可以有时不穿大衣外出\n一切都取决于玩家的裁量权。\n\n在故事模式中完成不同天数的任务\n在故事模式中，根据各天数会有各种各样的通关条件。\n一开始条件很简单，但随着天数的推移，欲望逐渐升级，内容也会变得越来越难。\n完成故事模式后，动作会阶段性地被解放出来。\n动作是在故事模式中的任务中被要求的，而且解放了一次的动作之后就可以一直使用了，所以请有效地活用吧。\n另外，根据通关前进行的内容可以获得点数，在商店里交换点数和道具，变更更过激、更喜欢的外观吧。\n\n在自由模式下自由漫游各个关卡\n在自由模式下，每个阶段将根据故事模式的进度逐步释放。\n在故事模式中感到困难的关卡，可以在自由模式中把握关卡的构成，找到适合自己的攻略方法。\nNPC的生成有无，即使被看了也不会上升发现计的隐形模式也可以用选项来变更，享受没有限制的露出吧。\n自由模式也和故事模式一样可以获得点数。",
-        "version": "1.0.0",
+        "update_date": "2026-12-24",
+        "update_content": "已更新至游戏引擎（Unity）的漏洞对策版本。\n修复了故事模式中潜行模式会生效的Bug等\n对超宽屏显示器进行试验性适配\n追加了发色更改、体型更改等要素，以及Bug修复\n下调了故事模式第14、15天的难度。",
+        "version": "1.2.2",
         "price": 4.5,
         "stars": "★★★★"
     },
