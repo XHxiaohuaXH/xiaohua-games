@@ -3970,9 +3970,11 @@
                 showToast('密码本已经是空的');
                 return;
             }
-            if (!window.confirm('确定要清空密码本中的全部记录吗？此操作不可恢复。')) return;
-            notepadCurrentPage = 1;
-            if (saveNotepadData([])) showToast('✅ 密码本已清空');
+            deleteTargetId = null;
+            pendingClearNotepad = true;
+            const msgEl = document.getElementById('deleteMsg');
+            msgEl.textContent = '确定要清空密码本中的全部记录吗？此操作不可恢复。';
+            safeShowModal(document.getElementById('deleteModal'));
         });
 
         function renderNotepad() {
@@ -4189,6 +4191,7 @@
 
         // ================= 自定义删除确认逻辑 =================
         let deleteTargetId = null;
+        let pendingClearNotepad = false;
 
         window.showDeleteModal = function(id, name) {
             deleteTargetId = id;
@@ -4211,12 +4214,19 @@
             const overlay = document.getElementById('deleteModal');
             safeHideModal(overlay);
             deleteTargetId = null;
+            pendingClearNotepad = false;
         }
 
         document.getElementById('btnCancelDel').onclick = closeDeleteModal;
 
         document.getElementById('btnConfirmDel').onclick = () => {
-            if (deleteTargetId) {
+            if (pendingClearNotepad) {
+                const data = getNotepadData();
+                if (!notepadStorageCorrupt && !notepadStorageUnavailable && data.length > 0) {
+                    notepadCurrentPage = 1;
+                    if (saveNotepadData([])) showToast('✅ 密码本已清空');
+                }
+            } else if (deleteTargetId) {
                 const d = getNotepadData();
                 const newData = d.filter(item => item.id !== deleteTargetId);
                 if (saveNotepadData(newData)) showToast('✅ 已删除');
