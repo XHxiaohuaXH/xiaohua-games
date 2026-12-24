@@ -311,6 +311,19 @@
             .notepad-header h3 {
                 font-size: 16px;
             }
+            .notepad-header {
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+
+            .notepad-header h3 {
+                width: 100%;
+            }
+
+            .notepad-header > div {
+                width: 100%;
+                justify-content: flex-end;
+            }
             .notepad-form { gap: 6px; }
             .notepad-input-wrapper { min-width: 100%; }
             .btn-save { margin-top: 0; padding: 10px; font-size: 15px; }
@@ -1169,7 +1182,7 @@
                 <div style="display:flex; gap:5px;">
                     <button type="button" class="btn-export" id="btnImportNotepad" style="background:#FF9800;">📂 导入</button>
                     <button type="button" class="btn-export" id="btnExportNotepad" style="background:#607D8B;">💾 导出</button>
-                    <button type="button" class="btn-export" id="btnClearNotepad" style="background:#f44336;">🗑 清空</button>
+                    <button type="button" class="btn-export" id="btnClearNotepad" style="background:#f44336;">🗑️ 清空</button>
                 </div>
             </div>
             <div class="notepad-form">
