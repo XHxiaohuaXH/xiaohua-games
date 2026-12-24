@@ -157,7 +157,7 @@
         .pagination span.ellipsis { font-size: 15px; color: #999; font-weight: bold; margin: 0 5px; }
         .page-jump { display: inline-flex; align-items: center; gap: 5px; color: var(--theme-text-color, #263238); font-size: 13px; white-space: nowrap; }
         .page-jump-input { width: 50px; height: 37px; box-sizing: border-box; padding: 4px 5px; border: 1px solid var(--theme-border-color, #cbd5df); border-radius: 6px; text-align: center; font-size: 14px; color: var(--theme-text-color, #263238); background: var(--theme-surface-bg, #fff); }
-        #notepadModal .notepad-header .btn-export { padding: 6px 10px; }
+        #notepadModal .notepad-header .btn-export { padding: 10px 20px; font-size: 16px; }
         #notepadPagination .page-jump { color: var(--theme-text-color, #263238); }
         #notepadPagination .page-jump-input { width: 50px; height: 32px; font-size: 13px; background: var(--notepad-surface-bg, #fff); color: var(--notepad-text-color, #263238); border: 1px solid var(--notepad-border-color, #cbd5df); }
 
