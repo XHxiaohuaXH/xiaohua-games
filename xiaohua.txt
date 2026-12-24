@@ -318,11 +318,12 @@
 
             .notepad-header h3 {
                 width: 100%;
+                text-align: center;
             }
 
             .notepad-header > div {
                 width: 100%;
-                justify-content: flex-end;
+                justify-content: center;
             }
             .notepad-form { gap: 6px; }
             .notepad-input-wrapper { min-width: 100%; }
@@ -574,7 +575,8 @@
         .search-box:focus,
         .sort-select:focus,
         .settings-row select:focus,
-        .notepad-input:focus {
+        .notepad-input:focus,
+        .page-jump-input:focus {
             border-color: #2196f3;
             box-shadow: 0 0 0 2px rgba(33, 150, 243, 0.12);
         }
