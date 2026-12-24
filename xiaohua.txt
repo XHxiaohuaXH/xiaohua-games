@@ -213,7 +213,8 @@
             .back-to-top { width: 45px; height: 45px; bottom: 20px; right: 20px; font-size: 20px; }
             .back-to-top .progress-ring { width: 55px; height: 55px; left: -5px; top: -5px; }
             .back-to-top .progress-ring-value { stroke-dasharray: 194.78; }
-            .pagination button { padding: 6px 10px; font-size: 14px; min-width: 32px; }\n            .page-jump-input { height: 32px; }
+            .pagination button { padding: 6px 10px; font-size: 14px; min-width: 32px; }
+            .page-jump-input { height: 32px; }
         }
 
         .btn-help { padding: 12px 20px; font-size: 15px; border: 2px solid #607D8B; background: white; color: #607D8B; border-radius: 8px; cursor: pointer; font-weight: bold; }
@@ -3492,7 +3493,7 @@
                 if (e.key !== 'Enter' || e.isComposing) return;
                 e.preventDefault();
                 const value = jumpInput.value.trim();
-                if (!/^\\d+$/.test(value) || Number(value) < 1 || Number(value) > maxPage) {
+                if (!/^\d+$/.test(value) || Number(value) < 1 || Number(value) > maxPage) {
                     showToast(`⚠️ 请输入 1 到 ${maxPage} 之间的页码`);
                     jumpInput.value = String(currentPage);
                     return;
