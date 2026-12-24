@@ -155,6 +155,11 @@
         .pagination button.active { background: #2196F3; color: white; border-color: #2196F3; }
         .pagination button:disabled { opacity: 0.5; cursor: not-allowed; border-color: #ccc; color: #999; background: #eee; }
         .pagination span.ellipsis { font-size: 15px; color: #999; font-weight: bold; margin: 0 5px; }
+        .page-jump { display: inline-flex; align-items: center; gap: 5px; color: var(--theme-text-color, #263238); font-size: 13px; white-space: nowrap; }
+        .page-jump-input { width: 50px; height: 37px; box-sizing: border-box; padding: 4px 5px; border: 1px solid var(--theme-border-color, #cbd5df); border-radius: 6px; text-align: center; font-size: 14px; color: var(--theme-text-color, #263238); background: var(--theme-surface-bg, #fff); }
+        #notepadModal .notepad-header .btn-export { padding: 6px 10px; }
+        #notepadPagination .page-jump { color: var(--theme-text-color, #263238); }
+        #notepadPagination .page-jump-input { width: 50px; height: 32px; font-size: 13px; background: var(--notepad-surface-bg, #fff); color: var(--notepad-text-color, #263238); border: 1px solid var(--notepad-border-color, #cbd5df); }
 
         @media (max-width: 768px) {
             body { padding-top: 8px; }
@@ -208,7 +213,7 @@
             .back-to-top { width: 45px; height: 45px; bottom: 20px; right: 20px; font-size: 20px; }
             .back-to-top .progress-ring { width: 55px; height: 55px; left: -5px; top: -5px; }
             .back-to-top .progress-ring-value { stroke-dasharray: 194.78; }
-            .pagination button { padding: 6px 10px; font-size: 14px; min-width: 32px; }
+            .pagination button { padding: 6px 10px; font-size: 14px; min-width: 32px; }\n            .page-jump-input { height: 32px; }
         }
 
         .btn-help { padding: 12px 20px; font-size: 15px; border: 2px solid #607D8B; background: white; color: #607D8B; border-radius: 8px; cursor: pointer; font-weight: bold; }
@@ -1163,6 +1168,7 @@
                 <div style="display:flex; gap:5px;">
                     <button type="button" class="btn-export" id="btnImportNotepad" style="background:#FF9800;">📂 导入</button>
                     <button type="button" class="btn-export" id="btnExportNotepad" style="background:#607D8B;">💾 导出</button>
+                    <button type="button" class="btn-export" id="btnClearNotepad" style="background:#f44336;">🗑 清空</button>
                 </div>
             </div>
             <div class="notepad-form">
@@ -3471,6 +3477,31 @@
                 addPage(maxPage);
             }
             container.appendChild(makeButton('下一页', currentPage + 1, currentPage === maxPage));
+
+            const jumpWrap = document.createElement('label');
+            jumpWrap.className = 'page-jump';
+            jumpWrap.appendChild(document.createTextNode('跳至'));
+            const jumpInput = document.createElement('input');
+            jumpInput.type = 'text';
+            jumpInput.inputMode = 'numeric';
+            jumpInput.className = 'page-jump-input';
+            jumpInput.value = String(currentPage);
+            jumpInput.setAttribute('aria-label', '输入页码并按回车跳转');
+            jumpInput.maxLength = String(maxPage).length;
+            jumpInput.addEventListener('keydown', (e) => {
+                if (e.key !== 'Enter' || e.isComposing) return;
+                e.preventDefault();
+                const value = jumpInput.value.trim();
+                if (!/^\\d+$/.test(value) || Number(value) < 1 || Number(value) > maxPage) {
+                    showToast(`⚠️ 请输入 1 到 ${maxPage} 之间的页码`);
+                    jumpInput.value = String(currentPage);
+                    return;
+                }
+                onPageChange(Number(value));
+            });
+            jumpWrap.appendChild(jumpInput);
+            jumpWrap.appendChild(document.createTextNode('页'));
+            container.appendChild(jumpWrap);
         }
 
         function updateHistoryManageButton(hasHistoryItems) {
@@ -3930,6 +3961,18 @@
             renderNotepad();
             return true;
         }
+
+        document.getElementById('btnClearNotepad').addEventListener('click', () => {
+            const data = getNotepadData();
+            if (notepadStorageCorrupt || notepadStorageUnavailable) return;
+            if (data.length === 0) {
+                showToast('密码本已经是空的');
+                return;
+            }
+            if (!window.confirm('确定要清空密码本中的全部记录吗？此操作不可恢复。')) return;
+            notepadCurrentPage = 1;
+            if (saveNotepadData([])) showToast('✅ 密码本已清空');
+        });
 
         function renderNotepad() {
             let data = getNotepadData();
