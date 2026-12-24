@@ -3494,8 +3494,8 @@
                 if (e.key !== 'Enter' || e.isComposing) return;
                 e.preventDefault();
                 const value = jumpInput.value.trim();
-                if (!/^\d+$/.test(value) || Number(value) < 1 || Number(value) > maxPage) {
-                    showToast(`⚠️ 请输入 1 到 ${maxPage} 之间的页码`);
+                if (!/^\d+$/.test(value) || Number(value) < 1 || Number(value) > maxJumpPage) {
+                    showToast(`⚠️ 请输入 1 到 ${maxJumpPage} 之间的页码`);
                     jumpInput.value = String(currentPage);
                     return;
                 }
