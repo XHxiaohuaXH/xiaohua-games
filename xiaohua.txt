@@ -580,6 +580,16 @@
             border-color: #2196f3;
             box-shadow: 0 0 0 2px rgba(33, 150, 243, 0.12);
         }
+        .pagination:not(#notepadPagination) .page-jump-input:focus {
+            outline: none !important;
+            border: 1px solid #2196f3 !important;
+            box-shadow: 0 0 0 2px rgba(33, 150, 243, 0.12) !important;
+        }
+        #notepadPagination .page-jump-input:focus {
+            outline: none !important;
+            border: 1px solid #2196f3 !important;
+            box-shadow: 0 0 0 2px rgba(33, 150, 243, 0.12) !important;
+        }
         #gameList > li {
             background: var(--theme-card-bg, #fff);
             border-color: var(--theme-border-color, #cbd5df);
@@ -746,6 +756,15 @@
             background: #2b313b !important;
             color: #edf1f7 !important;
             border-color: #596473 !important;
+        }
+
+        body.night-mode .search-box:focus,
+        body.night-mode .sort-select:focus,
+        body.night-mode .settings-row select:focus,
+        body.night-mode #notepadModal .notepad-input:focus,
+        body.night-mode #editModal .notepad-input:focus {
+            border-color: #2196f3 !important;
+            box-shadow: 0 0 0 2px rgba(33, 150, 243, 0.12) !important;
         }
         body.night-mode .search-box::placeholder,
         body.night-mode .notepad-input::placeholder { color: #b6c0cd !important; }
