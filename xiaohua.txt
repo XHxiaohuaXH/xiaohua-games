@@ -3488,7 +3488,8 @@
             jumpInput.className = 'page-jump-input';
             jumpInput.value = String(currentPage);
             jumpInput.setAttribute('aria-label', '输入页码并按回车跳转');
-            jumpInput.maxLength = String(maxPage).length;
+            const maxJumpPage = Math.min(maxPage, 999);
+            jumpInput.maxLength = 3;
             jumpInput.addEventListener('keydown', (e) => {
                 if (e.key !== 'Enter' || e.isComposing) return;
                 e.preventDefault();
