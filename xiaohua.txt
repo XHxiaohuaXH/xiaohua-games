@@ -575,8 +575,7 @@
         .search-box:focus,
         .sort-select:focus,
         .settings-row select:focus,
-        .notepad-input:focus,
-        .page-jump-input:focus {
+        .notepad-input:focus {
             border-color: #2196f3;
             box-shadow: 0 0 0 2px rgba(33, 150, 243, 0.12);
         }
@@ -751,8 +750,7 @@
         body.night-mode .btn-settings-top,
         body.night-mode .btn-settings-mobile,
         body.night-mode .settings-row select,
-        body.night-mode .pagination button,
-        body.night-mode #notepadPagination.pagination button {
+        body.night-mode .pagination button {
             background: #2b313b !important;
             color: #edf1f7 !important;
             border-color: #596473 !important;
