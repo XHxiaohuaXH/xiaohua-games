@@ -230,6 +230,21 @@
         .help-content::-webkit-scrollbar-thumb { background: #ccc; border-radius: 4px; }
         .help-content::-webkit-scrollbar-thumb:hover { background: #999; }
         .help-content::-webkit-scrollbar-track { background: transparent; }
+        .announcement-box { width: 560px; max-width: 90vw; text-align: left; }
+        .announcement-box h3 { text-align: center; }
+        .announcement-list { max-height: 55vh; padding: 8px 18px; }
+        .announcement-row { display: flex; align-items: center; gap: 12px; min-height: 42px; border-bottom: 1px solid var(--theme-border-color, #e0e0e0); }
+        .announcement-row:last-child { border-bottom: none; }
+        .announcement-title { flex: 1; min-width: 0; padding: 8px 0 !important; border: none !important; border-radius: 0 !important; background: transparent !important; color: var(--theme-text-color, #263238) !important; font-size: 14px !important; font-weight: normal !important; line-height: 1.6; text-align: left; cursor: pointer; }
+        .announcement-title:hover { background: transparent !important; color: var(--theme-accent-color, #2196f3) !important; text-decoration: underline; }
+        .announcement-date { flex: 0 0 auto; color: var(--theme-muted-color, #687582); font-size: 12px; white-space: nowrap; }
+        .announcement-unread-dot { flex: 0 0 7px; width: 7px; height: 7px; border-radius: 50%; background: #f44336; }
+        .announcement-empty { padding: 22px 4px; color: var(--theme-muted-color, #687582); text-align: center; font-size: 14px; }
+        .announcement-detail-meta { margin: -4px 0 10px; color: var(--theme-muted-color, #687582); font-size: 12px; text-align: center; }
+        .announcement-detail-content { max-height: 55vh; line-height: 1.8; overflow-wrap: anywhere; }
+        .btn-announcements { position: relative; flex: 0 0 30px; width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: none; border-radius: 50%; background: transparent; color: inherit; font-size: 20px; line-height: 1; cursor: pointer; }
+        .btn-announcements:hover { background: rgba(211, 47, 47, 0.10); }
+        .btn-announcements.has-unread::after { content: ''; position: absolute; top: 1px; right: 1px; width: 8px; height: 8px; border: 1px solid #fff; border-radius: 50%; background: #f44336; }
         .help-box button { background: #607D8B; }
         .help-box button:hover { background: #455A64; }
         .help-box .btn-contact { background: #4CAF50; }
@@ -1094,6 +1109,7 @@
     <div class="notice-wrapper">
         <button type="button" class="btn-customer-service" id="btnCustomerService">💬 客服</button>
         <div class="global-notice">
+            <button type="button" class="btn-announcements" id="btnAnnouncements" aria-label="公告中心" title="公告中心">📢</button>
             <span>💡 小花提示：所有预览解压码都是：</span>
             <span class="pwd-text">小花123321</span>
             <button type="button" class="btn-copy" id="btnCopyPwd">📋 复制解压码</button>
@@ -1183,6 +1199,22 @@
                 <button type="button" class="btn-contact" id="btnHelpContact">💬 联系客服</button>
                 <button type="button" id="helpBtn">我知道了</button>
             </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="announcementModal">
+        <div class="modal-box help-box announcement-box">
+            <h3>📢 公告中心</h3>
+            <div class="help-content announcement-list" id="announcementListView"></div>
+            <button type="button" id="btnCloseAnnouncements" style="width: 100%;">关闭</button>
+        </div>
+    </div>
+    <div class="modal-overlay" id="announcementDetailModal">
+        <div class="modal-box help-box announcement-box">
+            <h3 id="announcementDetailTitle">📢 公告详情</h3>
+            <div class="announcement-detail-meta" id="announcementDetailDate"></div>
+            <div class="help-content announcement-detail-content" id="announcementDetailContent"></div>
+            <button type="button" id="btnBackAnnouncements" style="width: 100%;">返回公告列表</button>
         </div>
     </div>
 
@@ -1403,6 +1435,9 @@
         const PLAYED_KEY = 'xiaohua_game_played_v1';
         const RECENT_KEY = 'xiaohua_game_recent_v1';
         const SETTINGS_KEY = 'xiaohua_display_settings_v1';
+        const ANNOUNCEMENT_READ_KEY = 'xiaohua_announcements_read_v1';
+        let announcements = [];
+        let readAnnouncementIds = new Set();
         let favoriteGameKeys = new Set();
         let playedGameKeys = new Set();
         let recentGameMap = {};
@@ -1418,6 +1453,67 @@
         function saveLocalJson(key, value) {
             try { localStorage.setItem(key, JSON.stringify(value)); return true; }
             catch (e) { showToast('⚠️ 浏览器存储不可用，设置可能无法保存'); return false; }
+        }
+
+        readAnnouncementIds = new Set(readLocalJson(ANNOUNCEMENT_READ_KEY, []));
+
+        function updateAnnouncementBadge() {
+            const button = document.getElementById('btnAnnouncements');
+            if (!button) return;
+            button.classList.toggle('has-unread', announcements.some(item => !readAnnouncementIds.has(item.id)));
+        }
+
+        function renderAnnouncementList() {
+            const list = document.getElementById('announcementListView');
+            list.replaceChildren();
+            if (announcements.length === 0) {
+                const empty = document.createElement('div');
+                empty.className = 'announcement-empty';
+                empty.textContent = '暂无公告';
+                list.appendChild(empty);
+                return;
+            }
+            announcements.forEach(item => {
+                const row = document.createElement('div');
+                row.className = 'announcement-row';
+                if (!readAnnouncementIds.has(item.id)) {
+                    const dot = document.createElement('span');
+                    dot.className = 'announcement-unread-dot';
+                    dot.setAttribute('aria-hidden', 'true');
+                    row.appendChild(dot);
+                }
+                const title = document.createElement('button');
+                title.type = 'button';
+                title.className = 'announcement-title';
+                title.textContent = item.title;
+                title.addEventListener('click', () => showAnnouncementDetail(item.id));
+                row.appendChild(title);
+                if (item.date) {
+                    const date = document.createElement('span');
+                    date.className = 'announcement-date';
+                    date.textContent = item.date;
+                    row.appendChild(date);
+                }
+                list.appendChild(row);
+            });
+        }
+
+        function showAnnouncementDetail(id) {
+            const item = announcements.find(notice => notice.id === id);
+            if (!item) return;
+            document.getElementById('announcementDetailTitle').textContent = item.title;
+            document.getElementById('announcementDetailDate').textContent = item.date || '';
+            document.getElementById('announcementDetailContent').textContent = item.content;
+            safeHideModal(document.getElementById('announcementModal'));
+            safeShowModal(document.getElementById('announcementDetailModal'));
+            readAnnouncementIds.add(item.id);
+            saveLocalJson(ANNOUNCEMENT_READ_KEY, Array.from(readAnnouncementIds));
+            updateAnnouncementBadge();
+        }
+
+        function openAnnouncementCenter() {
+            renderAnnouncementList();
+            safeShowModal(document.getElementById('announcementModal'));
         }
         function getGameKey(g) {
             const stableUrl = g.url_cloud || g.url_baidu || g.preview || g.url_unzip;
@@ -1833,6 +1929,8 @@
             const scrollResetSelectors = {
                 gameIntroModal: '#gameIntroContent',
                 helpModal: '#helpContent',
+                announcementModal: '#announcementListView',
+                announcementDetailModal: '#announcementDetailContent',
                 notepadModal: '.notepad-list',
                 updateDetailModal: '#updateDetailContent'
             };
@@ -2577,6 +2675,22 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         });
 
+        document.getElementById('btnAnnouncements').addEventListener('click', openAnnouncementCenter);
+        document.getElementById('btnCloseAnnouncements').addEventListener('click', () => {
+            safeHideModal(document.getElementById('announcementModal'));
+        });
+        document.getElementById('btnBackAnnouncements').addEventListener('click', () => {
+            safeHideModal(document.getElementById('announcementDetailModal'));
+            renderAnnouncementList();
+            safeShowModal(document.getElementById('announcementModal'));
+        });
+        document.getElementById('announcementModal').addEventListener('click', event => {
+            if (event.target === event.currentTarget) safeHideModal(event.currentTarget);
+        });
+        document.getElementById('announcementDetailModal').addEventListener('click', event => {
+            if (event.target === event.currentTarget) safeHideModal(event.currentTarget);
+        });
+
         document.getElementById('btnCopyPwd').addEventListener('click', () => {
             copyToClipboard("小花123321", ok => showToast(ok ? "✅ 已成功复制解压码！" : "⚠️ 复制失败，请手动复制。"));
         });
@@ -3097,6 +3211,19 @@
                 unzipUrlSource = data.unzip_url_source === 'backup'
                     ? 'backup'
                     : 'primary';
+
+                announcements = Array.isArray(data.notices)
+                    ? data.notices.filter(item =>
+                        item && typeof item === 'object' && !Array.isArray(item) &&
+                        item.id !== undefined && item.id !== null && String(item.id).trim() !== ''
+                    ).map(item => ({
+                        id: String(item.id),
+                        title: typeof item.title === 'string' ? item.title : '未命名公告',
+                        date: typeof item.date === 'string' ? item.date : '',
+                        content: typeof item.content === 'string' ? item.content : ''
+                    }))
+                    : [];
+                updateAnnouncementBadge();
 
                 customerServiceList = data.customerService
                     .filter(item =>
