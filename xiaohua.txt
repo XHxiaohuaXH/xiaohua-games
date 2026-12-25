@@ -232,6 +232,12 @@
         .help-content::-webkit-scrollbar-track { background: transparent; }
         .announcement-box { width: 460px; max-width: 90vw; text-align: left; }
         .announcement-box h3 { text-align: center; }
+        #announcementDetailModal .announcement-box h3 { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; }
+        .announcement-type { display: inline-block; flex: 0 0 auto; padding: 2px 7px; border-radius: 4px; font-size: 11px; font-weight: normal; line-height: 1.5; white-space: nowrap; vertical-align: middle; }
+        .announcement-type-update { background: #E3F2FD; color: #1976D2; }
+        .announcement-type-new { background: #E8F5E9; color: #2E7D32; }
+        .announcement-type-maintenance { background: #FFEBEE; color: #D32F2F; }
+        .announcement-type-normal { background: #ECEFF1; color: #607D8B; }
         .announcement-list { max-height: 55vh; padding: 8px 18px; }
         .announcement-row { display: flex; align-items: center; gap: 12px; min-height: 42px; border-bottom: 1px solid var(--theme-border-color, #e0e0e0); }
         .announcement-row:last-child { border-bottom: none; }
@@ -1215,7 +1221,7 @@
     </div>
     <div class="modal-overlay" id="announcementDetailModal">
         <div class="modal-box help-box announcement-box">
-            <h3 id="announcementDetailTitle">📢 公告详情</h3>
+            <h3><span id="announcementDetailType" class="announcement-type announcement-type-normal">普通通知</span><span id="announcementDetailTitle">📢 公告详情</span></h3>
             <div class="announcement-detail-meta" id="announcementDetailDate"></div>
             <div class="help-content announcement-detail-content" id="announcementDetailContent"></div>
             <button type="button" id="btnBackAnnouncements" style="width: 100%;">返回公告列表</button>
@@ -1469,6 +1475,20 @@
             button.dataset.unreadCount = unreadCount > 99 ? '99+' : String(unreadCount);
         }
 
+        function createAnnouncementTypeBadge(type) {
+            const types = {
+                update: { label: '更新公告', className: 'announcement-type-update' },
+                new: { label: '新增内容', className: 'announcement-type-new' },
+                maintenance: { label: '维护通知', className: 'announcement-type-maintenance' },
+                normal: { label: '普通通知', className: 'announcement-type-normal' }
+            };
+            const info = types[type] || types.normal;
+            const badge = document.createElement('span');
+            badge.className = `announcement-type ${info.className}`;
+            badge.textContent = info.label;
+            return badge;
+        }
+
         function renderAnnouncementList() {
             const list = document.getElementById('announcementListView');
             list.replaceChildren();
@@ -1485,6 +1505,7 @@
                 .forEach(item => {
                     const row = document.createElement('div');
                     row.className = 'announcement-row';
+                    row.appendChild(createAnnouncementTypeBadge(item.type));
                     const title = document.createElement('button');
                     title.type = 'button';
                     title.className = 'announcement-title';
@@ -1509,6 +1530,10 @@
         function showAnnouncementDetail(id) {
             const item = announcements.find(notice => notice.id === id);
             if (!item) return;
+            const detailType = createAnnouncementTypeBadge(item.type);
+            const detailTypeContainer = document.getElementById('announcementDetailType');
+            detailTypeContainer.className = detailType.className;
+            detailTypeContainer.textContent = detailType.textContent;
             document.getElementById('announcementDetailTitle').textContent = item.title;
             document.getElementById('announcementDetailDate').textContent = item.date || '';
             document.getElementById('announcementDetailContent').textContent = item.content;
