@@ -1477,10 +1477,10 @@
 
         function createAnnouncementTypeBadge(type) {
             const types = {
-                update: { label: '更新公告', className: 'announcement-type-update' },
-                new: { label: '新增内容', className: 'announcement-type-new' },
-                maintenance: { label: '维护通知', className: 'announcement-type-maintenance' },
-                normal: { label: '普通通知', className: 'announcement-type-normal' }
+                update: { label: '更新', className: 'announcement-type-update' },
+                new: { label: '新增', className: 'announcement-type-new' },
+                maintenance: { label: '维护', className: 'announcement-type-maintenance' },
+                normal: { label: '通知', className: 'announcement-type-normal' }
             };
             const info = types[type] || types.normal;
             const badge = document.createElement('span');
