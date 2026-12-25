@@ -1483,18 +1483,18 @@
                 .forEach(item => {
                     const row = document.createElement('div');
                     row.className = 'announcement-row';
-                    if (!readAnnouncementIds.has(item.id)) {
-                        const dot = document.createElement('span');
-                        dot.className = 'announcement-unread-dot';
-                        dot.setAttribute('aria-hidden', 'true');
-                        row.appendChild(dot);
-                    }
                     const title = document.createElement('button');
                     title.type = 'button';
                     title.className = 'announcement-title';
                     title.textContent = item.title;
                     title.addEventListener('click', () => showAnnouncementDetail(item.id));
                     row.appendChild(title);
+                    if (!readAnnouncementIds.has(item.id)) {
+                        const dot = document.createElement('span');
+                        dot.className = 'announcement-unread-dot';
+                        dot.setAttribute('aria-hidden', 'true');
+                        row.appendChild(dot);
+                    }
                     if (item.date) {
                         const date = document.createElement('span');
                         date.className = 'announcement-date';
