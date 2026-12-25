@@ -2,9 +2,17 @@
     "_comment": "维护解压码：false/true=关/开，获取解压码链接：primary/backup=主链接/备用链接",
     "unzip_maintenance": false,
     "unzip_url_source": "primary",
-    "data_version": 202612250121,
+    "data_version": 202612251943,
     "data_files": [
         "xiaohuagames1.json"
+    ],
+    "notices": [
+        {
+            "id": "2026122501",
+            "title": "公告功能测试",
+            "date": "2026-12-25",
+            "content": "这是一条用于测试公告列表和详情弹窗样式的示例公告。\n\n公告标题现在采用纯文字列表，不使用卡片背景或按钮底色；列表和详情内容则沿用帮助说明的内框样式。"
+        }
     ],
     "customerService": [
         {
