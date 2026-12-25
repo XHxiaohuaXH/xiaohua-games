@@ -1504,8 +1504,10 @@
             document.getElementById('announcementDetailTitle').textContent = item.title;
             document.getElementById('announcementDetailDate').textContent = item.date || '';
             document.getElementById('announcementDetailContent').textContent = item.content;
-            safeHideModal(document.getElementById('announcementModal'));
-            safeShowModal(document.getElementById('announcementDetailModal'));
+            switchModal(
+                document.getElementById('announcementModal'),
+                document.getElementById('announcementDetailModal')
+            );
             readAnnouncementIds.add(item.id);
             saveLocalJson(ANNOUNCEMENT_READ_KEY, Array.from(readAnnouncementIds));
             updateAnnouncementBadge();
@@ -1978,6 +1980,25 @@
 
             const anyVisible = document.querySelector('.modal-overlay.show');
             document.body.style.overflow = (openModalOverlays.size > 0 || anyVisible) ? 'hidden' : '';
+        }
+
+        // 在两个弹窗之间切换时保留同一条历史记录，避免 history.back() 误关闭新弹窗。
+        function switchModal(fromOverlay, toOverlay) {
+            if (!fromOverlay || !toOverlay) return;
+
+            const index = modalHistoryStack.indexOf(fromOverlay);
+            if (index === -1) {
+                safeShowModal(toOverlay);
+                return;
+            }
+
+            animateModalClose(fromOverlay);
+            openModalOverlays.delete(fromOverlay);
+
+            modalHistoryStack[index] = toOverlay;
+            openModalOverlays.add(toOverlay);
+            document.body.style.overflow = 'hidden';
+            animateModalOpen(toOverlay);
         }
 
         // 仅手机端主页启用双次返回；桌面端和业务弹窗继续使用原有返回逻辑。
@@ -2674,9 +2695,11 @@
             safeHideModal(document.getElementById('announcementModal'));
         });
         document.getElementById('btnBackAnnouncements').addEventListener('click', () => {
-            safeHideModal(document.getElementById('announcementDetailModal'));
             renderAnnouncementList();
-            safeShowModal(document.getElementById('announcementModal'));
+            switchModal(
+                document.getElementById('announcementDetailModal'),
+                document.getElementById('announcementModal')
+            );
         });
         document.getElementById('announcementModal').addEventListener('click', event => {
             if (event.target === event.currentTarget) safeHideModal(event.currentTarget);
