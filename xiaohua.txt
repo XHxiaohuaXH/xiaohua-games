@@ -230,7 +230,7 @@
         .help-content::-webkit-scrollbar-thumb { background: #ccc; border-radius: 4px; }
         .help-content::-webkit-scrollbar-thumb:hover { background: #999; }
         .help-content::-webkit-scrollbar-track { background: transparent; }
-        .announcement-box { width: 560px; max-width: 90vw; text-align: left; }
+        .announcement-box { width: 460px; max-width: 90vw; text-align: left; }
         .announcement-box h3 { text-align: center; }
         .announcement-list { max-height: 55vh; padding: 8px 18px; }
         .announcement-row { display: flex; align-items: center; gap: 12px; min-height: 42px; border-bottom: 1px solid var(--theme-border-color, #e0e0e0); }
@@ -247,6 +247,10 @@
         .btn-announcements.has-unread::after { content: ''; position: absolute; top: 1px; right: 1px; width: 8px; height: 8px; border: 1px solid #fff; border-radius: 50%; background: #f44336; }
         .help-box button { background: #607D8B; }
         .help-box button:hover { background: #455A64; }
+        #announcementModal .announcement-box #btnCloseAnnouncements,
+        #announcementDetailModal .announcement-box #btnBackAnnouncements { background: #2196F3; }
+        #announcementModal .announcement-box #btnCloseAnnouncements:hover,
+        #announcementDetailModal .announcement-box #btnBackAnnouncements:hover { background: #1976D2; }
         .help-box .btn-contact { background: #4CAF50; }
         .help-box .btn-contact:hover { background: #388E3C; }
         .modal-btn-group { display: flex; gap: 10px; width: 100%; margin-top: 10px; }
