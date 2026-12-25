@@ -266,8 +266,8 @@
         .btn-copy-small:hover { background: #1976D2; }
         .btn-edit-small { background: #FF9800; }
         .btn-edit-small:hover { background: #F57C00; }
-        .btn-del-small { background: #f44336; }
-        .btn-del-small:hover { background: #d32f2f; }
+        #notepadModal .btn-del-small { background: #f44336 !important; }
+        #notepadModal .btn-del-small:hover { background: #d32f2f !important; }
         #notepadPagination.pagination { display: flex !important; flex-direction: row !important; justify-content: center !important; align-items: center !important; flex-wrap: wrap !important; gap: 8px !important; margin-top: 15px !important; padding: 10px 0 !important; width: 100% !important; flex-shrink: 0 !important; }
         #notepadPagination.pagination button { width: auto !important; flex: 0 0 auto !important; padding: 6px 12px !important; font-size: 14px !important; min-width: 36px !important; border-radius: 6px !important; margin: 0 !important; border: 2px solid #2196F3 !important; background: white !important; color: #2196F3 !important; font-weight: bold !important; cursor: pointer !important; transition: all 0.2s !important; box-sizing: border-box !important; }
         #notepadPagination.pagination button:hover:not(:disabled) { background: #2196F3 !important; color: white !important; }
