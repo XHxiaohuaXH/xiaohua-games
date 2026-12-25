@@ -238,7 +238,7 @@
         .announcement-title { flex: 1; min-width: 0; padding: 8px 0 !important; border: none !important; border-radius: 0 !important; background: transparent !important; color: var(--theme-text-color, #263238) !important; font-size: 14px !important; font-weight: normal !important; line-height: 1.6; text-align: left; cursor: pointer; }
         .announcement-title:hover { background: transparent !important; color: var(--theme-accent-color, #2196f3) !important; text-decoration: underline; }
         .announcement-date { flex: 0 0 auto; color: var(--theme-muted-color, #687582); font-size: 12px; white-space: nowrap; }
-        .announcement-unread-dot { flex: 0 0 7px; width: 7px; height: 7px; border-radius: 50%; background: #f44336; }
+        .announcement-unread-dot { display: inline-block; width: 7px; height: 7px; margin-left: 6px; border-radius: 50%; background: #f44336; vertical-align: middle; }
         .announcement-empty { padding: 22px 4px; color: var(--theme-muted-color, #687582); text-align: center; font-size: 14px; }
         .announcement-detail-meta { margin: -4px 0 10px; color: var(--theme-muted-color, #687582); font-size: 12px; text-align: center; }
         .announcement-detail-content { max-height: 55vh; line-height: 1.8; overflow-wrap: anywhere; }
@@ -1486,15 +1486,15 @@
                     const title = document.createElement('button');
                     title.type = 'button';
                     title.className = 'announcement-title';
-                    title.textContent = item.title;
+                    title.appendChild(document.createTextNode(item.title));
                     title.addEventListener('click', () => showAnnouncementDetail(item.id));
-                    row.appendChild(title);
                     if (!readAnnouncementIds.has(item.id)) {
                         const dot = document.createElement('span');
                         dot.className = 'announcement-unread-dot';
                         dot.setAttribute('aria-hidden', 'true');
-                        row.appendChild(dot);
+                        title.appendChild(dot);
                     }
+                    row.appendChild(title);
                     if (item.date) {
                         const date = document.createElement('span');
                         date.className = 'announcement-date';
