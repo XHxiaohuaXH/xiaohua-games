@@ -1465,7 +1465,8 @@
             catch (e) { showToast('⚠️ 浏览器存储不可用，设置可能无法保存'); return false; }
         }
 
-        readAnnouncementIds = new Set(readLocalJson(ANNOUNCEMENT_READ_KEY, []));
+        const savedReadIds = readLocalJson(ANNOUNCEMENT_READ_KEY, []);
+        readAnnouncementIds = new Set(Array.isArray(savedReadIds) ? savedReadIds : []);
 
         function updateAnnouncementBadge() {
             const button = document.getElementById('btnAnnouncements');
