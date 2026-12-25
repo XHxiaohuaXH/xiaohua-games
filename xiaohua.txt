@@ -233,7 +233,7 @@
         .announcement-box { width: 460px; max-width: 90vw; text-align: left; }
         .announcement-box h3 { text-align: center; }
         #announcementDetailModal .announcement-box h3 { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; }
-        .announcement-type { display: inline-block; flex: 0 0 auto; padding: 2px 7px; border-radius: 4px; font-size: 11px; font-weight: normal; line-height: 1.5; white-space: nowrap; vertical-align: middle; }
+        .announcement-type { display: inline-block; flex: 0 0 auto; padding: 2px 7px; border-radius: 4px; font-size: 12px; font-weight: normal; line-height: 1.5; white-space: nowrap; vertical-align: middle; }
         .announcement-type-update { background: #2196F3; color: #fff; }
         .announcement-type-new { background: #4CAF50; color: #fff; }
         .announcement-type-maintenance { background: #F44336; color: #fff; }
@@ -248,7 +248,7 @@
         .announcement-empty { padding: 22px 4px; color: var(--theme-muted-color, #687582); text-align: center; font-size: 14px; }
         .announcement-detail-meta { margin: -4px 0 10px; color: var(--theme-muted-color, #687582); font-size: 12px; text-align: center; }
         .announcement-detail-content { max-height: 55vh; line-height: 1.8; overflow-wrap: anywhere; }
-        .btn-announcements { position: relative; flex: 0 0 30px; width: 30px; height: 30px; margin-right: 4px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: none; border-radius: 50%; background: transparent; color: inherit; font-size: 20px; line-height: 1; cursor: pointer; }
+        .btn-announcements { position: relative; flex: 0 0 30px; width: 30px; height: 30px; margin-right: 4px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: none; border-radius: 50%; background: transparent; color: inherit; font-size: 22px; line-height: 1; cursor: pointer; }
         .btn-announcements:hover { background: rgba(211, 47, 47, 0.10); }
         .btn-announcements.has-unread::after { content: attr(data-unread-count); position: absolute; top: -3px; right: -5px; min-width: 16px; height: 16px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; padding: 0 4px; border: 1px solid #fff; border-radius: 10px; background: #f44336; color: #fff; font-size: 10px; font-weight: bold; line-height: 1; white-space: nowrap; }
         .help-box button { background: #607D8B; }
