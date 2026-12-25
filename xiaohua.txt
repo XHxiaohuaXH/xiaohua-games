@@ -1555,6 +1555,34 @@
             const stableUrl = g.url_cloud || g.url_baidu || g.preview || g.url_unzip;
             return stableUrl ? String(stableUrl).trim() : String(g.name || '').trim().toLowerCase();
         }
+        function removeDuplicateGames(games) {
+            const seen = new Set();
+            return games.filter(game => {
+                if (!game || typeof game !== 'object' || Array.isArray(game)) return false;
+                const key = getGameKey(game);
+                if (!key || seen.has(key)) return false;
+                seen.add(key);
+                return true;
+            });
+        }
+        function getUniqueDataFiles(files) {
+            if (!Array.isArray(files)) return [];
+            return [...new Set(files
+                .filter(file => typeof file === 'string' && file.trim() !== '')
+                .map(file => file.trim()))];
+        }
+        function isValidShardCache(cache) {
+            return cache &&
+                typeof cache === 'object' &&
+                !Array.isArray(cache) &&
+                Number.isFinite(cache.savedAt) &&
+                cache.savedAt > 0 &&
+                cache.savedAt <= Date.now() &&
+                cache.data &&
+                typeof cache.data === 'object' &&
+                !Array.isArray(cache.data) &&
+                Array.isArray(cache.data.games);
+        }
         function isFavoriteGame(g) { return favoriteGameKeys.has(getGameKey(g)); }
         function isPlayedGame(g) { return playedGameKeys.has(getGameKey(g)); }
         function syncGameIntroStatus() {
@@ -3160,12 +3188,7 @@
                         // 主文件缓存保存失败不影响正常加载。
                     }
 
-                    dataFiles = Array.isArray(data.data_files)
-                        ? data.data_files.filter(file =>
-                            typeof file === 'string' &&
-                            file.trim() !== ''
-                        )
-                        : [];
+                    dataFiles = getUniqueDataFiles(data.data_files);
 
                     if (dataFiles.length > 0) {
                         // 同时启动所有分片请求，但暂不等待结果。
@@ -3211,12 +3234,7 @@
                                 cacheSavedAt = cached.savedAt;
 
                                 // 根据主文件清单，读取各分片的独立缓存。
-                                const dataFiles = Array.isArray(data.data_files)
-                                    ? data.data_files.filter(file =>
-                                        typeof file === 'string' &&
-                                        file.trim() !== ''
-                                    )
-                                    : [];
+                                const dataFiles = getUniqueDataFiles(data.data_files);
 
                                 dataFiles.forEach(fileName => {
                                     try {
@@ -3229,16 +3247,8 @@
 
                                         const shardCache = JSON.parse(shardText);
 
-                                        if (
-                                            shardCache &&
-                                            shardCache.data &&
-                                            typeof shardCache.data === 'object' &&
-                                            !Array.isArray(shardCache.data) &&
-                                            Array.isArray(shardCache.data.games)
-                                        ) {
-                                            data.games.push(
-                                                ...shardCache.data.games
-                                            );
+                                        if (isValidShardCache(shardCache)) {
+                                            data.games.push(...shardCache.data.games);
                                         }
                                     } catch (e) {
                                         // 单个分片缓存损坏不影响其他分片。
@@ -3286,7 +3296,7 @@
                         typeof item.url === 'string'
                     );
 
-                allGames = data.games
+                allGames = removeDuplicateGames(data.games
                     .filter(g =>
                         g &&
                         typeof g === 'object' &&
@@ -3306,7 +3316,7 @@
                             ? String(g.update_date)
                             : '',
                         stars: g.stars ?? ''
-                    }));
+                    })));
 
                 const recordDates = allGames
                     .flatMap(g => [
@@ -3408,13 +3418,7 @@
                                     if (shardText) {
                                         const shardCache = JSON.parse(shardText);
 
-                                        if (
-                                            shardCache &&
-                                            shardCache.data &&
-                                            typeof shardCache.data === 'object' &&
-                                            !Array.isArray(shardCache.data) &&
-                                            Array.isArray(shardCache.data.games)
-                                        ) {
+                                        if (isValidShardCache(shardCache)) {
                                             shard = shardCache.data;
                                         }
                                     }
@@ -3463,7 +3467,16 @@
                                         stars: g.stars ?? ''
                                     }));
 
-                                allGames.push(...newGames);
+                                const existingGameKeys = new Set(allGames.map(getGameKey));
+                                const uniqueNewGames = newGames.filter(game => {
+                                    const key = getGameKey(game);
+                                    if (!key || existingGameKeys.has(key)) return false;
+                                    existingGameKeys.add(key);
+                                    return true;
+                                });
+                                if (uniqueNewGames.length > 0) {
+                                    allGames.push(...uniqueNewGames);
+                                }
 
                                 // 更新底部显示的游戏记录最新日期。
                                 const shardRecordDates = allGames
