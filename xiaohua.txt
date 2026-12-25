@@ -1571,13 +1571,16 @@
                 .filter(file => typeof file === 'string' && file.trim() !== '')
                 .map(file => file.trim()))];
         }
+        function isValidCacheTimestamp(savedAt) {
+            return Number.isFinite(savedAt) &&
+                savedAt > 0 &&
+                savedAt <= Date.now();
+        }
         function isValidShardCache(cache) {
             return cache &&
                 typeof cache === 'object' &&
                 !Array.isArray(cache) &&
-                Number.isFinite(cache.savedAt) &&
-                cache.savedAt > 0 &&
-                cache.savedAt <= Date.now() &&
+                isValidCacheTimestamp(cache.savedAt) &&
                 cache.data &&
                 typeof cache.data === 'object' &&
                 !Array.isArray(cache.data) &&
@@ -3227,7 +3230,7 @@
                                 Array.isArray(cached.data.games) &&
                                 cached.data.games.length > 0 &&
                                 Array.isArray(cached.data.customerService) &&
-                                Number.isFinite(cached.savedAt)
+                                isValidCacheTimestamp(cached.savedAt)
                             ) {
                                 data = cached.data;
                                 usedLocalCache = true;
