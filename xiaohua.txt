@@ -2552,9 +2552,9 @@
         document.getElementById('bottomBackupLink').href = fatalUrl;
 
         const dataUrls = [
-            "https://cdn.jsdelivr.net/gh/XHxiaohuaXH/xiaohua-games@main/xiaohuagames.json",
-            "https://gcore.jsdelivr.net/gh/XHxiaohuaXH/xiaohua-games@main/xiaohuagames.json",
-            "https://raw.githubusercontent.com/XHxiaohuaXH/xiaohua-games/main/xiaohuagames.json"
+            "https://cdn.jsdelivr.net/gh/XHxiaohuaXH/xiaohua-games@feature/announcement-center-text-list/xiaohuagames.json",
+            "https://gcore.jsdelivr.net/gh/XHxiaohuaXH/xiaohua-games@feature/announcement-center-text-list/xiaohuagames.json",
+            "https://raw.githubusercontent.com/XHxiaohuaXH/xiaohua-games/feature/announcement-center-text-list/xiaohuagames.json"
         ];
 
         function getDataUrls(fileName) {
