@@ -2608,9 +2608,9 @@
 
         function getDataUrls(fileName) {
             return [
-                "https://cdn.jsdelivr.net/gh/XHxiaohuaXH/xiaohua-games@feature/announcement-center-text-list/" + fileName,
-                "https://gcore.jsdelivr.net/gh/XHxiaohuaXH/xiaohua-games@feature/announcement-center-text-list/" + fileName,
-                "https://raw.githubusercontent.com/XHxiaohuaXH/xiaohua-games/feature/announcement-center-text-list/" + fileName
+                "https://cdn.jsdelivr.net/gh/XHxiaohuaXH/xiaohua-games@main/" + fileName,
+                "https://gcore.jsdelivr.net/gh/XHxiaohuaXH/xiaohua-games@main/" + fileName,
+                "https://raw.githubusercontent.com/XHxiaohuaXH/xiaohua-games/main/" + fileName
             ];
         }
 
