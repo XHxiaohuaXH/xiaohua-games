@@ -1505,6 +1505,12 @@
             if (newItems.length > 0) {
                 announcements.push(...newItems);
                 updateAnnouncementBadge();
+
+                // 公告列表已打开时，分片公告到达后立即刷新列表。
+                const announcementModal = document.getElementById('announcementModal');
+                if (announcementModal && announcementModal.classList.contains('show')) {
+                    renderAnnouncementList();
+                }
             }
         }
 
