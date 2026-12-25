@@ -1477,7 +1477,10 @@
                 list.appendChild(empty);
                 return;
             }
-            announcements.forEach(item => {
+            // 按公告日期倒序排列，日期最新的显示在最上面；不修改原始数组顺序。
+            [...announcements]
+                .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')))
+                .forEach(item => {
                 const row = document.createElement('div');
                 row.className = 'announcement-row';
                 if (!readAnnouncementIds.has(item.id)) {
