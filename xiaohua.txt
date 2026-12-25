@@ -1468,6 +1468,46 @@
         const savedReadIds = readLocalJson(ANNOUNCEMENT_READ_KEY, []);
         readAnnouncementIds = new Set(Array.isArray(savedReadIds) ? savedReadIds : []);
 
+        function normalizeAnnouncementList(items) {
+            if (!Array.isArray(items)) return [];
+
+            const seen = new Set();
+            return items
+                .filter(item =>
+                    item &&
+                    typeof item === 'object' &&
+                    !Array.isArray(item) &&
+                    item.id !== undefined &&
+                    item.id !== null &&
+                    String(item.id).trim() !== ''
+                )
+                .map(item => ({
+                    id: String(item.id).trim(),
+                    type: ['update', 'new', 'maintenance', 'normal'].includes(item.type)
+                        ? item.type
+                        : 'normal',
+                    title: typeof item.title === 'string' ? item.title : '未命名公告',
+                    date: typeof item.date === 'string' ? item.date : '',
+                    content: typeof item.content === 'string' ? item.content : ''
+                }))
+                .filter(item => {
+                    if (seen.has(item.id)) return false;
+                    seen.add(item.id);
+                    return true;
+                });
+        }
+
+        function appendShardAnnouncements(items) {
+            const existingIds = new Set(announcements.map(item => item.id));
+            const newItems = normalizeAnnouncementList(items)
+                .filter(item => !existingIds.has(item.id));
+
+            if (newItems.length > 0) {
+                announcements.push(...newItems);
+                updateAnnouncementBadge();
+            }
+        }
+
         function updateAnnouncementBadge() {
             const button = document.getElementById('btnAnnouncements');
             if (!button) return;
@@ -3252,6 +3292,10 @@
 
                                         if (isValidShardCache(shardCache)) {
                                             data.games.push(...shardCache.data.games);
+                                            if (Array.isArray(shardCache.data.notices)) {
+                                                if (!Array.isArray(data.notices)) data.notices = [];
+                                                data.notices.push(...shardCache.data.notices);
+                                            }
                                         }
                                     } catch (e) {
                                         // 单个分片缓存损坏不影响其他分片。
@@ -3276,20 +3320,7 @@
                     ? 'backup'
                     : 'primary';
 
-                announcements = Array.isArray(data.notices)
-                    ? data.notices.filter(item =>
-                        item && typeof item === 'object' && !Array.isArray(item) &&
-                        item.id !== undefined && item.id !== null && String(item.id).trim() !== ''
-                    ).map(item => ({
-                        id: String(item.id),
-                        type: ['update', 'new', 'maintenance', 'normal'].includes(item.type)
-                            ? item.type
-                            : 'normal',
-                        title: typeof item.title === 'string' ? item.title : '未命名公告',
-                        date: typeof item.date === 'string' ? item.date : '',
-                        content: typeof item.content === 'string' ? item.content : ''
-                    }))
-                    : [];
+                announcements = normalizeAnnouncementList(data.notices);
                 updateAnnouncementBadge();
 
                 customerServiceList = data.customerService
@@ -3512,6 +3543,11 @@
                                 } catch (e) {
                                     console.error('【分片渲染失败】:', e);
                                 }
+                            }
+
+                            // 分片公告与主 JSON 公告合并，按公告 ID 去重。
+                            if (shard && Array.isArray(shard.notices)) {
+                                appendShardAnnouncements(shard.notices);
                             }
                         }
                     })();
