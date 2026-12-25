@@ -244,7 +244,7 @@
         .announcement-detail-content { max-height: 55vh; line-height: 1.8; overflow-wrap: anywhere; }
         .btn-announcements { position: relative; flex: 0 0 30px; width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: none; border-radius: 50%; background: transparent; color: inherit; font-size: 20px; line-height: 1; cursor: pointer; }
         .btn-announcements:hover { background: rgba(211, 47, 47, 0.10); }
-        .btn-announcements.has-unread::after { content: ''; position: absolute; top: 1px; right: 1px; width: 8px; height: 8px; border: 1px solid #fff; border-radius: 50%; background: #f44336; }
+        .btn-announcements.has-unread::after { content: attr(data-unread-count); position: absolute; top: -3px; right: -5px; min-width: 16px; height: 16px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; padding: 0 4px; border: 1px solid #fff; border-radius: 10px; background: #f44336; color: #fff; font-size: 10px; font-weight: bold; line-height: 1; white-space: nowrap; }
         .help-box button { background: #607D8B; }
         .help-box button:hover { background: #455A64; }
         #announcementModal .announcement-box #btnCloseAnnouncements,
@@ -1464,7 +1464,9 @@
         function updateAnnouncementBadge() {
             const button = document.getElementById('btnAnnouncements');
             if (!button) return;
-            button.classList.toggle('has-unread', announcements.some(item => !readAnnouncementIds.has(item.id)));
+            const unreadCount = announcements.filter(item => !readAnnouncementIds.has(item.id)).length;
+            button.classList.toggle('has-unread', unreadCount > 0);
+            button.dataset.unreadCount = unreadCount > 99 ? '99+' : String(unreadCount);
         }
 
         function renderAnnouncementList() {
