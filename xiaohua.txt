@@ -3268,6 +3268,9 @@
                         item.id !== undefined && item.id !== null && String(item.id).trim() !== ''
                     ).map(item => ({
                         id: String(item.id),
+                        type: ['update', 'new', 'maintenance', 'normal'].includes(item.type)
+                            ? item.type
+                            : 'normal',
                         title: typeof item.title === 'string' ? item.title : '未命名公告',
                         date: typeof item.date === 'string' ? item.date : '',
                         content: typeof item.content === 'string' ? item.content : ''
