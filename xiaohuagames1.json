@@ -1,13 +1,14 @@
 {
-    "data_version": 202612260117,
+    "_comment": "公告类型：更新=update，新增=new，维护=maintenance，普通=normal",
+    "data_version": 202612261221,
     "games": [],
     "notices": [
         {
             "id": "2026122616",
-            "type": "update",
-            "title": "公告功能测试5",
+            "type": "normal",
+            "title": "小花游戏.html/exe更新",
             "date": "2026-12-26",
-            "content": "这是一条用于测试公告列表和详情弹窗样式的示例公告。\n\n公告标题现在采用纯文字列表，不使用卡片背景或按钮底色；列表和详情内容则沿用帮助说明的内框样式。"
+            "content": "新增公告功能\n新群密码本清空功能\n新增页码跳转功能\nexe版调整了滚动条显示效果。"
         }
     ]
 }
