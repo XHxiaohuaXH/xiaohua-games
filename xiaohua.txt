@@ -1885,11 +1885,16 @@
         }
 
         // 判断日期是否在最近15天内
+        // 按自然日判断日期是否在最近15天内，与 EXE 版保持一致
         function isWithinFreshDays(dateStr) {
             const t = parseDate(dateStr);
             if (!t) return false;
 
-            const ageDays = (Date.now() - t) / (1000 * 60 * 60 * 24);
+            const date = new Date(t);
+            const today = new Date();
+            const dateDay = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
+            const todayDay = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
+            const ageDays = (todayDay - dateDay) / (1000 * 60 * 60 * 24);
             return ageDays >= 0 && ageDays <= FRESH_DAYS;
         }
 
