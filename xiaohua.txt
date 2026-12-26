@@ -240,10 +240,11 @@
         .announcement-list { max-height: 55vh; padding: 8px 18px; }
         .announcement-row { display: flex; align-items: center; gap: 12px; min-height: 42px; border-bottom: 1px solid var(--theme-border-color, #e0e0e0); }
         .announcement-row:last-child { border-bottom: none; }
-        .announcement-title { flex: 1; min-width: 0; padding: 8px 0 !important; border: none !important; border-radius: 0 !important; background: transparent !important; color: var(--theme-text-color, #263238) !important; font-size: 14px !important; font-weight: normal !important; line-height: 1.6; text-align: left; cursor: pointer; }
+        .announcement-title { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0; overflow: hidden; padding: 8px 0 !important; border: none !important; border-radius: 0 !important; background: transparent !important; color: var(--theme-text-color, #263238) !important; font-size: 14px !important; font-weight: normal !important; line-height: 1.6; text-align: left; cursor: pointer; }
+        .announcement-title-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .announcement-title:hover { background: transparent !important; color: var(--theme-accent-color, #2196f3) !important; text-decoration: underline; }
         .announcement-date { flex: 0 0 auto; color: var(--theme-muted-color, #687582); font-size: 12px; white-space: nowrap; }
-        .announcement-unread-dot { display: inline-block; width: 7px; height: 7px; margin-left: 6px; border-radius: 50%; background: #f44336; vertical-align: middle; }
+        .announcement-unread-dot { display: inline-block; flex: 0 0 7px; width: 7px; height: 7px; margin-left: 0; border-radius: 50%; background: #f44336; vertical-align: middle; }
         .announcement-empty { padding: 22px 4px; color: var(--theme-muted-color, #687582); text-align: center; font-size: 14px; }
         .announcement-detail-meta { margin: -4px 0 10px; color: var(--theme-muted-color, #687582); font-size: 12px; text-align: center; }
         .announcement-detail-content { max-height: 55vh; line-height: 1.8; overflow-wrap: anywhere; }
@@ -1448,6 +1449,7 @@
         const RECENT_KEY = 'xiaohua_game_recent_v1';
         const SETTINGS_KEY = 'xiaohua_display_settings_v1';
         const ANNOUNCEMENT_READ_KEY = 'xiaohua_announcements_read_v1';
+        const ANNOUNCEMENT_CACHE_KEY = 'xiaohua_announcements_cache_v1';
         let announcements = [];
         let readAnnouncementIds = new Set();
         let favoriteGameKeys = new Set();
@@ -1499,20 +1501,75 @@
                 });
         }
 
-        function appendShardAnnouncements(items) {
-            const existingIds = new Set(announcements.map(item => item.id));
-            const newItems = normalizeAnnouncementList(items)
-                .filter(item => !existingIds.has(item.id));
-
-            if (newItems.length > 0) {
-                announcements.push(...newItems);
+        async function loadAnnouncements(currentGen, outerSignal) {
+            const applyAnnouncements = items => {
+                announcements = normalizeAnnouncementList(items);
                 updateAnnouncementBadge();
 
-                // 公告列表已打开时，分片公告到达后立即刷新列表。
                 const announcementModal = document.getElementById('announcementModal');
                 if (announcementModal && announcementModal.classList.contains('show')) {
                     renderAnnouncementList();
                 }
+            };
+
+            // 先显示独立公告缓存，避免网络不可用时公告中心长时间空白。
+            try {
+                const cachedText = localStorage.getItem(ANNOUNCEMENT_CACHE_KEY);
+                if (cachedText) {
+                    const cached = JSON.parse(cachedText);
+                    if (
+                        cached &&
+                        typeof cached === 'object' &&
+                        !Array.isArray(cached) &&
+                        isValidCacheTimestamp(cached.savedAt) &&
+                        cached.data &&
+                        typeof cached.data === 'object' &&
+                        !Array.isArray(cached.data) &&
+                        Array.isArray(cached.data.notices)
+                    ) {
+                        applyAnnouncements(cached.data.notices);
+                    }
+                }
+            } catch (e) {
+                // 公告缓存损坏时继续尝试读取云端文件。
+            }
+
+            try {
+                const data = await fetchJsonFile(
+                    'announcements.json',
+                    currentGen,
+                    outerSignal,
+                    value =>
+                        value &&
+                        typeof value === 'object' &&
+                        !Array.isArray(value) &&
+                        Array.isArray(value.notices)
+                );
+
+                if (
+                    currentGen !== fetchGeneration ||
+                    outerSignal.aborted ||
+                    !data ||
+                    !Array.isArray(data.notices)
+                ) {
+                    return;
+                }
+
+                applyAnnouncements(data.notices);
+
+                try {
+                    localStorage.setItem(
+                        ANNOUNCEMENT_CACHE_KEY,
+                        JSON.stringify({
+                            savedAt: Date.now(),
+                            data: data
+                        })
+                    );
+                } catch (e) {
+                    // 独立公告缓存保存失败不影响公告显示。
+                }
+            } catch (error) {
+                console.warn('【公告加载失败】:', error);
             }
         }
 
@@ -1558,7 +1615,10 @@
                     const title = document.createElement('button');
                     title.type = 'button';
                     title.className = 'announcement-title';
-                    title.appendChild(document.createTextNode(item.title));
+                    const titleText = document.createElement('span');
+                    titleText.className = 'announcement-title-text';
+                    titleText.textContent = item.title;
+                    title.appendChild(titleText);
                     title.addEventListener('click', () => showAnnouncementDetail(item.id));
                     if (!readAnnouncementIds.has(item.id)) {
                         const dot = document.createElement('span');
@@ -3204,6 +3264,9 @@
 
             try {
                 // 获取主 JSON 文件，并比较三个数据源的版本号。
+                // 公告文件独立请求，不等待游戏主 JSON 或分片加载。
+                void loadAnnouncements(currentGen, outerSignal);
+
                 let data = await fetchJsonFile(
                     'xiaohuagames.json',
                     currentGen,
@@ -3301,10 +3364,6 @@
 
                                         if (isValidShardCache(shardCache)) {
                                             data.games.push(...shardCache.data.games);
-                                            if (Array.isArray(shardCache.data.notices)) {
-                                                if (!Array.isArray(data.notices)) data.notices = [];
-                                                data.notices.push(...shardCache.data.notices);
-                                            }
                                         }
                                     } catch (e) {
                                         // 单个分片缓存损坏不影响其他分片。
@@ -3328,9 +3387,6 @@
                 unzipUrlSource = data.unzip_url_source === 'backup'
                     ? 'backup'
                     : 'primary';
-
-                announcements = normalizeAnnouncementList(data.notices);
-                updateAnnouncementBadge();
 
                 customerServiceList = data.customerService
                     .filter(item =>
@@ -3554,10 +3610,6 @@
                                 }
                             }
 
-                            // 分片公告与主 JSON 公告合并，按公告 ID 去重。
-                            if (shard && Array.isArray(shard.notices)) {
-                                appendShardAnnouncements(shard.notices);
-                            }
                         }
                     })();
                 }
