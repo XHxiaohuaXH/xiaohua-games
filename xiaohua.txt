@@ -4769,7 +4769,7 @@
             const backup = {
                 format: 'xiaohua-game-personal-data',
                 version: 1,
-                exportedAt: new Date().toISOString(),
+                exportedAt: new Date().toISOString().replace(/Z$/, '0000+00:00'),
                 favorites: Array.from(favoriteGameKeys),
                 played: Array.from(playedGameKeys),
                 recent: recentGameMap,
@@ -4780,7 +4780,10 @@
                     directions: sortDirections
                 }
             };
-            const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json;charset=utf-8' });
+            const json = JSON.stringify(backup, null, 2).replace(/[^\x00-\x7E]|[+]/g, char =>
+                '\\u' + char.charCodeAt(0).toString(16).toUpperCase().padStart(4, '0')
+            );
+            const blob = new Blob([json], { type: 'application/json;charset=utf-8' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
