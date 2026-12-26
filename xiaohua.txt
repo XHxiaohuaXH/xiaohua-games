@@ -1884,7 +1884,6 @@
             return new Date(y, mo - 1, d).getTime();
         }
 
-        // 判断日期是否在最近15天内
         // 按自然日判断日期是否在最近15天内，与 EXE 版保持一致
         function isWithinFreshDays(dateStr) {
             const t = parseDate(dateStr);
