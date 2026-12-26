@@ -1659,10 +1659,7 @@
             safeShowModal(document.getElementById('announcementModal'));
         }
         function getGameKey(g) {
-            const stableUrl = [g.url_cloud, g.url_baidu, g.preview, g.url_unzip]
-                .map(url => String(url || '').trim())
-                .find(url => url !== '');
-            return stableUrl || String(g.name || '').trim().toLowerCase();
+            return String(g?.name || '').trim().toLowerCase();
         }
         function removeDuplicateGames(games) {
             const seen = new Set();
