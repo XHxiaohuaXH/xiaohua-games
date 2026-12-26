@@ -1456,7 +1456,6 @@
         let playedGameKeys = new Set();
         let recentGameMap = {};
         let currentIntroGame = null;
-        let dataSourceTimestamp = '';
 
         function readLocalJson(key, fallback) {
             try {
@@ -1660,8 +1659,10 @@
             safeShowModal(document.getElementById('announcementModal'));
         }
         function getGameKey(g) {
-            const stableUrl = g.url_cloud || g.url_baidu || g.preview || g.url_unzip;
-            return stableUrl ? String(stableUrl).trim() : String(g.name || '').trim().toLowerCase();
+            const stableUrl = [g.url_cloud, g.url_baidu, g.preview, g.url_unzip]
+                .map(url => String(url || '').trim())
+                .find(url => url !== '');
+            return stableUrl || String(g.name || '').trim().toLowerCase();
         }
         function removeDuplicateGames(games) {
             const seen = new Set();
@@ -3095,7 +3096,7 @@
             }
 
             // 三个数据源同时发起请求。
-            const attempts = dataUrls.map((baseUrl, index) => {
+            dataUrls.forEach((baseUrl, index) => {
                 const url = baseUrl + '?t=' + Date.now();
                 const controller = new AbortController();
 
@@ -3113,7 +3114,7 @@
                     controller.abort();
                 }
 
-                return fetch(url, {
+                fetch(url, {
                     signal: controller.signal,
                     cache: 'no-store'
                 })
@@ -4786,7 +4787,8 @@
             document.body.appendChild(a);
             a.click();
             a.remove();
-            URL.revokeObjectURL(url);
+            // 等浏览器开始处理下载后再释放 Blob URL。
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
             showToast('✅ 备份文件已导出');
         }
 
