@@ -2,7 +2,7 @@
     "_comment": "维护解压码：false/true=关/开，获取解压码链接：primary/backup=主链接/备用链接",
     "unzip_maintenance": false,
     "unzip_url_source": "primary",
-    "data_version": 202612262009,
+    "data_version": 202612262138,
     "data_files": [
         "xiaohuagames1.json"
     ],
@@ -3779,7 +3779,7 @@
         "stars": "★★★★",
         "versions": [
             {
-                "name": "与傲娇妹妹的治愈日常-PC版-1.09G",
+                "name": "与傲娇妹妹的治愈日常-PC版测试测试测试-1.09G",
                 "size": "1.09 GB",
                 "url_cloud": "https://caiyun.139.com/w/i/2s2xRNuieJD11",
                 "code_cloud": "28m8",
