@@ -1,4 +1,5 @@
 {
+  "_comment": "公告类型：更新=update，新增=new，维护=maintenance，普通=normal",
   "data_version": 202612261259,
   "notices": [
     {
