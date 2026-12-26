@@ -2346,28 +2346,29 @@
             const lines = ['📤 小花游戏 · 游戏分享', '', `🎮 游戏名称：${String(g.name || '未知游戏').trim()}`];
             const addLink = (label, icon, value) => {
                 const url = value == null ? '' : String(value).trim();
-                if (!url || !isSafeUrl(url)) return false;
-                lines.push('', `${icon} ${label}：`, url);
-                return true;
+                if (url && isSafeUrl(url)) lines.push('', `${icon} ${label}：`, url);
             };
             addLink('游戏预览', '🔍', g.preview);
+
             if (Array.isArray(g.versions) && g.versions.length > 0) {
                 g.versions.forEach((version, index) => {
                     if (!version) return;
-                    if (addLink(`移动云盘 - 版本${index + 1}`, '☁️', version.url_cloud)) {
+                    const versionLabel = `版本${index + 1}`;
+                    const cloudUrl = version.url_cloud == null ? '' : String(version.url_cloud).trim();
+                    if (cloudUrl && isSafeUrl(cloudUrl)) {
+                        lines.push('', `☁️ 移动云盘 - ${versionLabel}：`, cloudUrl);
                         const cloudCode = version.code_cloud == null ? '' : String(version.code_cloud).trim();
                         if (cloudCode) lines.push('', '🔑 移动云盘提取码：', cloudCode);
                     }
-                    addLink(`百度网盘 - 版本${index + 1}`, '☁️', version.url_baidu);
+                    addLink(`百度网盘 - ${versionLabel}`, '☁️', version.url_baidu);
                 });
             } else {
                 addLink('移动云盘', '☁️', g.url_cloud);
                 const cloudCode = g.code_cloud == null ? '' : String(g.code_cloud).trim();
                 if (cloudCode) lines.push('', '🔑 移动云盘提取码：', cloudCode);
                 addLink('百度网盘', '☁️', g.url_baidu);
-                const baiduCode = g.code_baidu == null ? '' : String(g.code_baidu).trim();
-                if (baiduCode) lines.push('', '🔑 百度网盘提取码：', baiduCode);
             }
+
             if (unzipMaintenance) {
                 lines.push('', '🔧 解压码购买：维护中');
             } else {
@@ -2376,6 +2377,7 @@
             lines.push('', '🏠 小花游戏主页：', 'https://vlink.cc/xhfx');
             return lines.join('\n');
         }
+
         function openGameShare(g) {
             currentShareGame = g;
             document.getElementById('gameShareTitle').textContent = `📤 分享：${g.name || '未知游戏'}`;
