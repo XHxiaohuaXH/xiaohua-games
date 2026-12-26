@@ -1,32 +1,13 @@
 {
-    "data_version": 202612151246,
-    "games": [
+    "data_version": 202612260117,
+    "games": [],
+    "notices": [
         {
-            "name": "测试1",
-            "size": "10 GB",
-            "url_cloud": "网盘链接1",
-            "url_baidu": "百度网盘链接1",
-            "description": "游戏介绍",
-            "price": 4.5,
-            "stars": "★★★★"
-        },
-        {
-            "name": "测试2",
-            "size": "20 GB",
-            "url_cloud": "网盘链接2",
-            "url_baidu": "百度网盘链接2",
-            "description": "游戏介绍",
-            "price": 6.5,
-            "stars": "★★★★★"
-        },
-        {
-            "name": "测试3",
-            "size": "20 GB",
-            "url_cloud": "网盘链接3",
-            "url_baidu": "百度网盘链接3",
-            "description": "游戏介绍",
-            "price": 10.5,
-            "stars": "★★★★★"
+            "id": "2026122616",
+            "type": "update",
+            "title": "公告功能测试5",
+            "date": "2026-12-26",
+            "content": "这是一条用于测试公告列表和详情弹窗样式的示例公告。\n\n公告标题现在采用纯文字列表，不使用卡片背景或按钮底色；列表和详情内容则沿用帮助说明的内框样式。"
         }
     ]
 }
