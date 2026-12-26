@@ -2353,7 +2353,7 @@
             if (Array.isArray(g.versions) && g.versions.length > 0) {
                 g.versions.forEach((version, index) => {
                     if (!version) return;
-                    const versionLabel = `版本${index + 1}`;
+                    const versionLabel = String(version.name || `版本${index + 1}`).trim();
                     const cloudUrl = version.url_cloud == null ? '' : String(version.url_cloud).trim();
                     if (cloudUrl && isSafeUrl(cloudUrl)) {
                         lines.push('', `☁️ 移动云盘 - ${versionLabel}：`, cloudUrl);
