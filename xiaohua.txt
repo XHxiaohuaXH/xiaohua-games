@@ -248,6 +248,7 @@
         .announcement-empty { padding: 22px 4px; color: var(--theme-muted-color, #687582); text-align: center; font-size: 14px; }
         .announcement-detail-meta { margin: -4px 0 10px; color: var(--theme-muted-color, #687582); font-size: 12px; text-align: center; }
         .announcement-detail-content { max-height: 55vh; line-height: 1.8; overflow-wrap: anywhere; }
+        .notice-label-group { display: inline-flex; align-items: center; gap: 10px; flex: 0 0 auto; }
         .btn-announcements { position: relative; flex: 0 0 30px; width: 30px; height: 30px; margin-right: 4px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: none; border-radius: 50%; background: transparent; color: inherit; font-size: 22px; line-height: 1; cursor: pointer; }
         .btn-announcements:hover { background: rgba(211, 47, 47, 0.10); }
         .btn-announcements.has-unread::after { content: attr(data-unread-count); position: absolute; top: -3px; right: -5px; min-width: 16px; height: 16px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; padding: 0 4px; border: 1px solid #fff; border-radius: 10px; background: #f44336; color: #fff; font-size: 10px; font-weight: bold; line-height: 1; white-space: nowrap; }
@@ -1119,8 +1120,11 @@
     <div class="notice-wrapper">
         <button type="button" class="btn-customer-service" id="btnCustomerService">💬 客服</button>
         <div class="global-notice">
-            <button type="button" class="btn-announcements" id="btnAnnouncements" aria-label="公告中心" title="公告中心">📢</button>
-            <span>💡 小花提示：所有预览解压码都是：</span>
+            <span class="notice-label-group">
+                <button type="button" class="btn-announcements" id="btnAnnouncements" aria-label="公告中心" title="公告中心">📢</button>
+                <span>💡 小花提示：</span>
+            </span>
+            <span>所有预览解压码都是：</span>
             <span class="pwd-text">小花123321</span>
             <button type="button" class="btn-copy" id="btnCopyPwd">📋 复制解压码</button>
         </div>
