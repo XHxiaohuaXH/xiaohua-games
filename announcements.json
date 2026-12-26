@@ -1,12 +1,12 @@
 {
   "_comment": "公告类型：更新=update，新增=new，维护=maintenance，普通=normal",
-  "data_version": 202612261332,
+  "data_version": 202612261333,
   "notices": [
     {
-      "id": "20261226002",
+      "id": "20261226003",
       "type": "update",
-      "title": "小花游戏更新",
-      "date": "2026-12-26 13:00",
+      "title": "小花游戏功能更新",
+      "date": "2026-12-26 19:00",
       "content": "新增公告功能\n新增密码本清空功能\n新增页码跳转功能\nexe版调整了滚动条显示效果。"
     }
   ]
