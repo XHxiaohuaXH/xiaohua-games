@@ -248,7 +248,7 @@
         .announcement-empty { padding: 22px 4px; color: var(--theme-muted-color, #687582); text-align: center; font-size: 14px; }
         .announcement-detail-meta { margin: -4px 0 10px; color: var(--theme-muted-color, #687582); font-size: 12px; text-align: center; }
         .announcement-detail-content { max-height: 55vh; line-height: 1.8; overflow-wrap: anywhere; }
-        .notice-label-group { display: inline-flex; align-items: center; gap: 10px; flex: 0 1 auto; min-width: 0; }
+        .notice-label-group { display: inline-flex; align-items: flex-start; gap: 10px; flex: 0 1 auto; min-width: 0; }
         .notice-label-group > span { min-width: 0; }
         .btn-announcements { position: relative; flex: 0 0 30px; width: 30px; height: 30px; margin-right: 4px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: none; border-radius: 50%; background: transparent; color: inherit; font-size: 22px; line-height: 1; cursor: pointer; }
         .btn-announcements:hover { background: rgba(211, 47, 47, 0.10); }
