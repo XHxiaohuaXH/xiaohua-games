@@ -74,7 +74,6 @@
         body.night-mode .btn-settings-mobile:hover,
         body.night-mode .btn-help:hover { background: #374454; }
         body.night-mode .empty-search-box { background: #2b313b; border-color: #596473; }
-        body.night-mode .empty-search-box p { color: #c1c9d4; }
         body.night-mode .modal-box { color: #e6e9ef; }
         body.night-mode .modal-box h3,
         body.night-mode .modal-box p,
