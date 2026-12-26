@@ -1,9 +1,9 @@
 {
   "_comment": "公告类型：更新=update，新增=new，维护=maintenance，普通=normal",
-  "data_version": 202612261259,
+  "data_version": 202612261332,
   "notices": [
     {
-      "id": "20261226001",
+      "id": "20261226002",
       "type": "normal",
       "title": "小花游戏.html/exe更新",
       "date": "2026-12-26 13:00",
