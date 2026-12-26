@@ -1856,9 +1856,17 @@
             if (pageSizeSelect) pageSizeSelect.value = String(PAGE_SIZE_OPTIONS.includes(Number(settings.pageSize)) ? Number(settings.pageSize) : 20);
         }
 
-        let idCounter = 0;
         function genId() {
-            return Date.now().toString(36) + (idCounter++).toString(36) + Math.random().toString(36).slice(2, 6);
+            const bytes = new Uint8Array(16);
+            crypto.getRandomValues(bytes);
+
+            // 设置 UUID v4 的版本位和变体位
+            bytes[6] = (bytes[6] & 0x0f) | 0x40;
+            bytes[8] = (bytes[8] & 0x3f) | 0x80;
+
+            return Array.from(bytes, byte =>
+                byte.toString(16).padStart(2, '0')
+            ).join('');
         }
 
         function getStarCount(stars) {
@@ -4602,7 +4610,17 @@
                 showToast("⚠️ 密码本为空");
                 return;
             }
-            const blob = new Blob([JSON.stringify(data, null, 4)], { type: 'application/json' });
+            const exportData = data.map(item => ({
+                id: String(item.id ?? ''),
+                name: String(item.name ?? ''),
+                pwd: String(item.pwd ?? '')
+            }));
+
+            const json = JSON.stringify(exportData, null, 2).replace(/[^\x00-\x7F]/g, char =>
+                '\\u' + char.charCodeAt(0).toString(16).toUpperCase().padStart(4, '0')
+            );
+
+            const blob = new Blob([json], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
