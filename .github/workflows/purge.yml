@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - 'xiaohuagames*.json'
+      - 'announcements.json'
   workflow_dispatch:
 
 permissions:
@@ -26,7 +27,7 @@ jobs:
           set -uo pipefail
 
           shopt -s nullglob
-          FILES=(xiaohuagames*.json)
+          FILES=(xiaohuagames*.json announcements.json)
 
           if [ ${#FILES[@]} -eq 0 ]; then
             echo "::notice::没有找到需要清理的 JSON 文件。"
