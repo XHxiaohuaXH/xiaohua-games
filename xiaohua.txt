@@ -1122,9 +1122,8 @@
         <div class="global-notice">
             <span class="notice-label-group">
                 <button type="button" class="btn-announcements" id="btnAnnouncements" aria-label="公告中心" title="公告中心">📢</button>
-                <span>💡 小花提示：</span>
+                <span>💡 小花提示：所有预览解压码都是：</span>
             </span>
-            <span>所有预览解压码都是：</span>
             <span class="pwd-text">小花123321</span>
             <button type="button" class="btn-copy" id="btnCopyPwd">📋 复制解压码</button>
         </div>
