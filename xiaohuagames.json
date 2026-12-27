@@ -2,7 +2,7 @@
     "_comment": "维护解压码：false/true=关/开，获取解压码链接：primary/backup=主链接/备用链接",
     "unzip_maintenance": false,
     "unzip_url_source": "primary",
-    "data_version": 202612280336,
+    "data_version": 202612280337,
     "data_files": [
         "xiaohuagames1.json"
     ],
@@ -19,7 +19,7 @@
     "games": [
         {
         "name": "永久会员（今后新增游戏全免费）",
-        "size": "目前269款", 
+        "size": "目前270款", 
         "url_cloud": "https://caiyun.139.com/w/i/2yA8A3WNA3Gku",
         "code_cloud": "7o09", 
         "url_baidu": "https://pan.baidu.com/s/1w_jctEbuNgxdUJSH8Y9joQ?pwd=3wu2",
