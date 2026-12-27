@@ -1109,6 +1109,22 @@
             cursor: pointer;
         }
 
+        /* 鼠标悬停时统一提供清晰的颜色反馈；不影响禁用状态和触屏设备。 */
+        @media (hover: hover) and (pointer: fine) {
+            button:not(:disabled):not(.btn-played):not(#gameIntroPlayed):hover,
+            input[type="button"]:not(:disabled):hover,
+            input[type="submit"]:not(:disabled):hover,
+            a.btn:hover,
+            a.btn-home:hover,
+            a.btn-customer-service:hover,
+            a.btn-notepad:hover,
+            .modal-btn-group a:hover,
+            [role="button"]:hover {
+                filter: brightness(0.88);
+                transition: filter 0.15s ease;
+            }
+        }
+
     </style>
 </head>
 <body>
