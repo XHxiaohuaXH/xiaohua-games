@@ -1111,15 +1111,17 @@
 
         /* 鼠标悬停时统一提供清晰的颜色反馈；不影响禁用状态和触屏设备。 */
         @media (hover: hover) and (pointer: fine) {
-            button:not(:disabled):not(.btn-played):not(#gameIntroPlayed),
-            input[type="button"]:not(:disabled),
-            input[type="submit"]:not(:disabled),
-            a.btn,
-            a.btn-home,
-            a.btn-customer-service,
-            a.btn-notepad,
-            .modal-btn-group a,
-            [role="button"] {
+            :where(
+                button:not(:disabled):not(.btn-played):not(#gameIntroPlayed),
+                input[type="button"]:not(:disabled),
+                input[type="submit"]:not(:disabled),
+                a.btn,
+                a.btn-home,
+                a.btn-customer-service,
+                a.btn-notepad,
+                .modal-btn-group a,
+                [role="button"]
+            ) {
                 transition: filter 0.15s ease;
             }
             button:not(:disabled):not(.btn-played):not(#gameIntroPlayed):hover,
