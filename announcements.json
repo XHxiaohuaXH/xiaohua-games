@@ -1,6 +1,6 @@
 {
   "_comment": "公告类型：更新=update，新增=new，维护=maintenance，普通=normal",
-  "data_version": 202612292355,
+  "data_version": 202612292358,
   "notices": [
     {
       "id": "202612280315",
@@ -18,7 +18,7 @@
     },
     {
       "id": "202612292359",
-      "type": "update",
+      "type": "new",
       "title": "最近新增游戏",
       "date": "2026-12-29 23:55",
       "content": "新增游戏：\n恋与经纪人2"
