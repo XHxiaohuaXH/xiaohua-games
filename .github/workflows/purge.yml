@@ -20,19 +20,51 @@ jobs:
     steps:
       - name: 获取仓库文件
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: 请求 jsDelivr 缓存刷新（尽力而为）
         shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
         run: |
           set -uo pipefail
 
           shopt -s nullglob
-          FILES=(xiaohuagames*.json announcements.json)
+          FILES=()
+
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            echo "手动触发：刷新所有目标 JSON 文件。"
+            CANDIDATES=(xiaohuagames*.json announcements.json)
+          else
+            echo "自动触发：只刷新本次发生变化的文件。"
+
+            if [[ "$BEFORE" =~ ^0+$ ]]; then
+              mapfile -t CANDIDATES < <(
+                git diff-tree --no-commit-id --name-only -r --no-renames "$AFTER"
+              )
+            else
+              mapfile -t CANDIDATES < <(
+                git diff --name-only --no-renames "$BEFORE" "$AFTER"
+              )
+            fi
+          fi
+
+          for FILE in "${CANDIDATES[@]}"; do
+            if [[ "$FILE" =~ ^xiaohuagames([0-9]+)?\.json$|^announcements\.json$ ]]; then
+              FILES+=("$FILE")
+            fi
+          done
 
           if [ ${#FILES[@]} -eq 0 ]; then
             echo "::notice::没有找到需要清理的 JSON 文件。"
             exit 0
           fi
+
+          echo "本次需要刷新 ${#FILES[@]} 个文件："
+          printf ' - %s\n' "${FILES[@]}"
 
           BODY_FILE=$(mktemp)
           trap 'rm -f "$BODY_FILE"' EXIT
